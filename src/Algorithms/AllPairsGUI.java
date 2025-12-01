@@ -7,7 +7,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  *<pre>
@@ -139,6 +141,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         aStarJButton = new javax.swing.JButton();
         personJMenuBar = new javax.swing.JMenuBar();
         fileJMenu = new javax.swing.JMenu();
+        newJMenuItem = new javax.swing.JMenuItem();
         showPictureOfGraphsJMenuItem = new javax.swing.JMenuItem();
         fileJSeparator = new javax.swing.JPopupMenu.Separator();
         printMenuItem = new javax.swing.JMenuItem();
@@ -151,7 +154,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         aboutJMenuItem = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Dijkstra's Shortest Path");
+        setTitle("Shortest Path Algorithms");
         setResizable(false);
 
         titleJLabel.setFont(new java.awt.Font("Tempus Sans ITC", 2, 42)); // NOI18N
@@ -203,9 +206,9 @@ public class AllPairsGUI extends javax.swing.JFrame
 
         dijkstraJButton.setBackground(new java.awt.Color(255, 255, 204));
         dijkstraJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        dijkstraJButton.setMnemonic('g');
+        dijkstraJButton.setMnemonic('d');
         dijkstraJButton.setText("Dijkstra");
-        dijkstraJButton.setToolTipText("Show results");
+        dijkstraJButton.setToolTipText("Show results of Dijkstra's algorithm");
         dijkstraJButton.setEnabled(false);
         dijkstraJButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -216,9 +219,9 @@ public class AllPairsGUI extends javax.swing.JFrame
 
         fwJButton.setBackground(new java.awt.Color(255, 255, 204));
         fwJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        fwJButton.setMnemonic('g');
+        fwJButton.setMnemonic('W');
         fwJButton.setText("Floyd-Warshall");
-        fwJButton.setToolTipText("Show results");
+        fwJButton.setToolTipText("Show results of the Floyd-Warshall algorithm");
         fwJButton.setEnabled(false);
         fwJButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -229,9 +232,9 @@ public class AllPairsGUI extends javax.swing.JFrame
 
         aStarJButton.setBackground(new java.awt.Color(255, 255, 204));
         aStarJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        aStarJButton.setMnemonic('g');
+        aStarJButton.setMnemonic('A');
         aStarJButton.setText("A*");
-        aStarJButton.setToolTipText("Show results");
+        aStarJButton.setToolTipText("Show results of the A* algorithm");
         aStarJButton.setEnabled(false);
         aStarJButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -242,6 +245,14 @@ public class AllPairsGUI extends javax.swing.JFrame
 
         fileJMenu.setMnemonic('F');
         fileJMenu.setText("File");
+
+        newJMenuItem.setText("New");
+        newJMenuItem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                newJMenuItemActionPerformed(evt);
+            }
+        });
+        fileJMenu.add(newJMenuItem);
 
         showPictureOfGraphsJMenuItem.setMnemonic('S');
         showPictureOfGraphsJMenuItem.setText("Show Graph");
@@ -501,6 +512,37 @@ public class AllPairsGUI extends javax.swing.JFrame
             JOptionPane.showMessageDialog(null, "Please generate the graph first.",
                     "Graph Not Created", JOptionPane.WARNING_MESSAGE);
     }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void newJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newJMenuItemActionPerformed
+        try
+        {
+            JFileChooser chooser = new JFileChooser("src/Data");
+            
+            //Filter only txt files
+            FileNameExtensionFilter filter = new FileNameExtensionFilter(
+                    "Txt Files", "txt");
+            chooser.setFileFilter(filter);
+            
+            int choice = chooser.showOpenDialog(null);
+            if (choice == JFileChooser.APPROVE_OPTION)
+            {
+                File chosenFile = chooser.getSelectedFile();
+                edgesFile = "src/Data/" + chosenFile.getName();
+                filesJComboBox.setSelectedItem(chosenFile.getName());
+                goJButton.doClick();
+            }
+            else
+            {
+                JOptionPane.showMessageDialog(null, "Cannot find file",
+                        "File Input Error", JOptionPane.WARNING_MESSAGE);
+            }
+        }
+        catch(java.lang.IllegalArgumentException exp)
+        {
+            JOptionPane.showMessageDialog(null, "File is not in correct format.",
+                "File Input Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_newJMenuItemActionPerformed
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -686,6 +728,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JMenuItem newJMenuItem;
     private javax.swing.JMenuBar personJMenuBar;
     private javax.swing.JMenuItem printMenuItem;
     private javax.swing.JButton quitJButton;
