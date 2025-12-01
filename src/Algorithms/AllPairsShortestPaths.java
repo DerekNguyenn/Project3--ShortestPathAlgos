@@ -14,7 +14,6 @@ public class AllPairsShortestPaths
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter edges file: ");
         String filePath = "./src/Data/" + sc.nextLine().trim();
-//        String file = sc.nextLine().trim();
         
         // Load edges and build graph
         int[][] edges = loadEdges(filePath);
@@ -46,9 +45,47 @@ public class AllPairsShortestPaths
                 
                 System.out.println("(cost: " + tree.getCost(v) + ")");
             }
-            
         }
         
+        // A* All-Pairs
+        System.out.println("\n========== DIKJSTRA ALL-PAIRS ==========");
+        AStar astar = new AStar(graph);
+        
+        for (int s = 0; s < n; s++) 
+        {
+            System.out.println("\nAll shortest paths from " + s + " with costs are:");
+            
+            for (int v = 0; v < n; v++) 
+            {
+                List<Integer> path;
+                double cost;
+                
+                try 
+                {
+                    path = astar.findPath(s, v);
+                    
+                    if (s != v && path.size() == 1) 
+                    {
+                        System.out.println("A path from " + s + " to " + v + ": No path exists.");
+                        continue;
+                    }
+                    
+                    cost = astar.pathCost(path);
+                }
+                catch (Exception ex) 
+                {
+                    System.out.println("A path from " + s + " to " + v + " Error computing path.");
+                    continue;
+                }
+                
+                // Print the path
+                System.out.print("A path from " + s + " to " + v + ": ");
+                for (int x : path)
+                    System.out.print(x + " ");
+
+                System.out.println(" (cost: " + cost + ")");
+            }
+        }
     }
 
     private static int[][] loadEdges(String edgesFile) throws Exception
