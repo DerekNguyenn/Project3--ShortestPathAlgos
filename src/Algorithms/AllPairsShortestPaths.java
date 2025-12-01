@@ -13,19 +13,41 @@ public class AllPairsShortestPaths
     {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter edges file: ");
-        String file = sc.nextLine().trim();
+        String filePath = "./src/Data/" + sc.nextLine().trim();
+//        String file = sc.nextLine().trim();
         
         // Load edges and build graph
-        int[][] edges = loadEdges(file);
+        int[][] edges = loadEdges(filePath);
         int n = getVertexCount(edges);
         WeightedGraph graph = new WeightedGraph<>(edges, n);
         
-        System.out.println("\nGraph loaded with " + n + " vertices.\n");
-//        printAdjList(graph);
+        System.out.println("\nGraph has " + n + " vertices.\n");
+        printAdjList(graph);
         
-        System.out.println("\n========== FLOYD–WARSHALL ALL-PAIRS ==========");
+        // Floyd-Warshall All-Pairs
+        System.out.println("\n========== FLOYD-WARSHALL ALL-PAIRS ==========");
         FloydWarshall fw = new FloydWarshall(graph);
-//        fw.printMatrix();
+        fw.printMatrix();
+        
+        // Djikstra All-Pairs
+        System.out.println("\n========== DIKJSTRA ALL-PAIRS ==========");
+        for (int s = 0; s < n; s++) 
+        {
+            System.out.println("\nAll shortest paths from " + s + " with costs are:");
+            WeightedGraph<Integer>.ShortestPathTree tree = graph.getShortestPath(s);
+            
+            for (int v = 0; v < n; v++) 
+            {
+                List<Integer> path = tree.getPath(v);
+                System.out.print("A path from " + s + " to " + v + ": ");
+                
+                for (int x : path) 
+                    System.out.print(x + " ");
+                
+                System.out.println("(cost: " + tree.getCost(v) + ")");
+            }
+            
+        }
         
     }
 
@@ -86,5 +108,21 @@ public class AllPairsShortestPaths
         }
         
         return max + 1;
+    }
+    
+    private static void printAdjList(WeightedGraph<Integer> graph) 
+    {
+        System.out.println("Adjaceny List:");
+        
+        for (int u = 0; u < graph.getSize(); u++) 
+        {
+            System.out.print("(" + u + "): ");
+            for (AbstractGraph.Edge edge : graph.neighbors.get(u)) 
+            {
+                System.out.print("(" + edge.u + ", " + edge.v + "," +
+                        ((WeightedEdge)edge).weight + ") ");                
+            }
+            System.out.println();
+        }
     }
 }
