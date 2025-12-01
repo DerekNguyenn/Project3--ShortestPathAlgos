@@ -57,5 +57,27 @@ public class FloydWarshall
                 }
             }
         }
-    }   
+    }
+    
+    public void printPath(int u, int v) 
+    {
+        if(next[u][v] == -1) 
+        {
+            System.out.println("No path from " + u + " to " + v);
+            return;
+        }
+        
+        System.out.print("FW " + u + " -> " + v + ": ");
+        
+        int current = u;
+        System.out.print(current);
+        
+        while (current != v) 
+        {
+            current = next[current][v];
+            System.out.print(current + " ");
+        }
+
+        System.out.println("   Cost = " + dist[u][v]);
+    }
 }
