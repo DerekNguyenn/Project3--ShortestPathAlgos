@@ -33,9 +33,8 @@ public class AllPairsShortestPaths
         {
             for (int v = 0; v < n; v++) 
             {
-//                System.out.print("FW " + u + " -> " + v + ": ");
+                if (u == v) continue;   // Skip self-paths
                 fw.printPath(u, v);
-//                System.out.println("    Cost = " + fw.dist[u][v]);
             }
             
         }
@@ -49,11 +48,10 @@ public class AllPairsShortestPaths
             
             for (int v = 0; v < n; v++) 
             {
-                List<Integer> path = tree.getPath(v);
-                System.out.print("Dijkstra " + s + " -> " + v + ": ");
+                if (s == v) continue;   // Skip self-paths
                 
+                System.out.print("Dijkstra " + s + " -> " + v + ": ");                
                 tree.printPath(v);
-                
                 System.out.println(" Cost = " + tree.getCost(v));
             }
         }
@@ -68,6 +66,8 @@ public class AllPairsShortestPaths
             
             for (int v = 0; v < n; v++) 
             {
+                if (s == v) continue;   // Skip self-paths
+                
                 List<Integer> path;
                 double cost;
                 
@@ -91,8 +91,6 @@ public class AllPairsShortestPaths
                 
                 // Print the path
                 System.out.print("A* " + s + " -> " + v + ": Path = ");
-//                for (int x : path)
-//                    System.out.print(x + " ");
                 System.out.print(path);
 
                 System.out.println(" Cost = " + cost);
