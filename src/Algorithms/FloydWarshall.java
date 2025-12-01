@@ -80,4 +80,23 @@ public class FloydWarshall
 
         System.out.println("   Cost = " + dist[u][v]);
     }
+    
+    public void printMatrix() 
+    {
+        System.out.println("Distance matrix:");
+        
+        for (int i = 0; i < n; i++) 
+        {
+            for (int j = 0; j < n; j++) 
+            {
+                if (dist[i][j] == Double.POSITIVE_INFINITY)
+                    System.out.printf("%8s", "∞");
+                else
+                    System.out.printf("%8.0f", dist[i][j]);
+            }
+            System.out.println();
+        }
+    }
+    
+    
 }
