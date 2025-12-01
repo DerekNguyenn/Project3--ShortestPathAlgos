@@ -134,9 +134,9 @@ public class AllPairsGUI extends javax.swing.JFrame
         fileJLabel = new javax.swing.JLabel();
         filesJComboBox = new javax.swing.JComboBox<>();
         controlJPanel = new javax.swing.JPanel();
+        quitJButton = new javax.swing.JButton();
         resultsScrollPane = new javax.swing.JScrollPane();
         resultsJTextArea = new javax.swing.JTextArea();
-        quitJButton = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         dijkstraJButton = new javax.swing.JButton();
         fwJButton = new javax.swing.JButton();
@@ -173,15 +173,6 @@ public class AllPairsGUI extends javax.swing.JFrame
 
         controlJPanel.setLayout(new java.awt.GridLayout(1, 2, 3, 3));
 
-        resultsJTextArea.setEditable(false);
-        resultsJTextArea.setBackground(new java.awt.Color(240, 240, 240));
-        resultsJTextArea.setColumns(20);
-        resultsJTextArea.setFont(new java.awt.Font("Verdana", 0, 16)); // NOI18N
-        resultsJTextArea.setLineWrap(true);
-        resultsJTextArea.setRows(5);
-        resultsJTextArea.setWrapStyleWord(true);
-        resultsScrollPane.setViewportView(resultsJTextArea);
-
         quitJButton.setBackground(new java.awt.Color(255, 255, 204));
         quitJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
         quitJButton.setMnemonic('Q');
@@ -192,6 +183,16 @@ public class AllPairsGUI extends javax.swing.JFrame
                 quitJButtonActionPerformed(evt);
             }
         });
+        controlJPanel.add(quitJButton);
+
+        resultsJTextArea.setEditable(false);
+        resultsJTextArea.setBackground(new java.awt.Color(240, 240, 240));
+        resultsJTextArea.setColumns(20);
+        resultsJTextArea.setFont(new java.awt.Font("Verdana", 0, 16)); // NOI18N
+        resultsJTextArea.setLineWrap(true);
+        resultsJTextArea.setRows(5);
+        resultsJTextArea.setWrapStyleWord(true);
+        resultsScrollPane.setViewportView(resultsJTextArea);
 
         jPanel1.setLayout(new java.awt.GridLayout(1, 3, 15, 0));
 
@@ -349,9 +350,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(goJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(controlJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(quitJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(controlJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(16, 16, 16)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -360,7 +359,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                     .addGroup(layout.createSequentialGroup()
                         .addGap(130, 130, 130)
                         .addComponent(titleJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 694, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -373,8 +372,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                         .addComponent(filesJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(fileJLabel)
                         .addComponent(goJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(controlJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(quitJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(controlJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(resultsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
@@ -496,6 +494,11 @@ public class AllPairsGUI extends javax.swing.JFrame
             floydOutputBuffer.append(String.format("\nFloyd-Warshall Total Time: %.3f ms%n", fwTime));
             
             // Run A* algorithm
+            start = System.nanoTime();
+            runAStarAllPairs(graph);
+            end = System.nanoTime();
+            aStarTime = (end - start) / 1_000_000.0; // convert to ms
+            aStarOutputBuffer.append(String.format("\nA* Total Time: %.3f ms%n", aStarTime));
             
             appendTimesToResults();
             resultsJTextArea.setText(output.toString());
@@ -522,7 +525,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     }//GEN-LAST:event_fwJButtonActionPerformed
 
     private void aStarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJButtonActionPerformed
-        // TODO add your handling code here:
+        new Display("A* Algorithm", aStarOutputBuffer).setVisible(true);
     }//GEN-LAST:event_aStarJButtonActionPerformed
 
     private void dikjstraJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dikjstraJMenuItemActionPerformed
@@ -697,7 +700,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         resultsJTextArea.setText(sb.toString());
     }
     
-    private StringBuffer runDijkstraAllPairs(WeightedGraph<Integer> graph) 
+    private void runDijkstraAllPairs(WeightedGraph<Integer> graph) 
     {
         dijkstraOutputBuffer = new StringBuffer();
         int n = graph.getSize();
@@ -722,11 +725,9 @@ public class AllPairsGUI extends javax.swing.JFrame
             }
             dijkstraOutputBuffer.append("\n");
         }
-
-        return dijkstraOutputBuffer;
     }
     
-    private StringBuffer runFWAllPairs(WeightedGraph<Integer> graph) 
+    private void runFWAllPairs(WeightedGraph<Integer> graph) 
     {
         floydOutputBuffer = new StringBuffer();
         try 
@@ -787,7 +788,40 @@ public class AllPairsGUI extends javax.swing.JFrame
                     "Floyd-Warshall Error", JOptionPane.ERROR_MESSAGE);
             
         }
-        return output;
+    }
+    
+    private void runAStarAllPairs(WeightedGraph<Integer> graph) 
+    {
+        int n = graph.getSize();
+        AStar aStar = new AStar(graph);
+        
+        aStarOutputBuffer.append("========== A* ALL-PAIRS ==========\n");
+        
+        for (int u = 0; u < n; u++) 
+        {
+            for (int v = 0; v < n; v++) 
+            {
+                if (u == v) continue; // Skip self-paths
+                
+                try 
+                {
+                    List<Integer> path = aStar.findPath(u, v);
+                    double cost = 0;
+                    
+                    for (int k = 0; k < path.size() - 1; k++) 
+                    {
+                        cost += graph.getWeight(path.get(k), path.get(k + 1));
+                    }
+
+                    aStarOutputBuffer.append(String.format("A* %d -> %d: %s  Cost = %.1f%n",
+                        u, v, path.toString(), cost));
+                }
+                catch (Exception exp) {
+                    exp.printStackTrace();
+                }
+            }
+            aStarOutputBuffer.append("\n");
+        }
     }
     
     private void appendTimesToResults() 
