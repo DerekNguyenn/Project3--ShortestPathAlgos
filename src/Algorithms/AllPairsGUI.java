@@ -34,12 +34,11 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 public class AllPairsGUI extends javax.swing.JFrame
 {
     private String edgesFile = "src/Data/Edges0.txt";
-    private StringBuffer output = new StringBuffer();
     private List<WeightedEdge> list; 
     private WeightedGraph<Integer> graph;
     private int numberOfVertices = 0, index = 0;
-//    private boolean isConnected = false;
     
+    private StringBuffer output = new StringBuffer();
     private StringBuffer dijkstraOutputBuffer = new StringBuffer();
     private StringBuffer floydOutputBuffer = new StringBuffer();
     private StringBuffer aStarOutputBuffer = new StringBuffer();
@@ -47,7 +46,6 @@ public class AllPairsGUI extends javax.swing.JFrame
     private double dijkstraTime;
     private double fwTime;
     private double aStarTime;
-
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -152,7 +150,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         printMenuItem = new javax.swing.JMenuItem();
         quitJMenuItem = new javax.swing.JMenuItem();
         algorithmsJMenu = new javax.swing.JMenu();
-        jMenuItem2 = new javax.swing.JMenuItem();
+        dikjstraJMenuItem = new javax.swing.JMenuItem();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem3 = new javax.swing.JMenuItem();
         helpMenu = new javax.swing.JMenu();
@@ -295,16 +293,16 @@ public class AllPairsGUI extends javax.swing.JFrame
         algorithmsJMenu.setText("Algorithms");
         algorithmsJMenu.setToolTipText("");
 
-        jMenuItem2.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem2.setMnemonic('D');
-        jMenuItem2.setText("Dikjstra");
-        jMenuItem2.setToolTipText("View shortest paths using Dikjstra");
-        jMenuItem2.addActionListener(new java.awt.event.ActionListener() {
+        dikjstraJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        dikjstraJMenuItem.setMnemonic('D');
+        dikjstraJMenuItem.setText("Dikjstra");
+        dikjstraJMenuItem.setToolTipText("View shortest paths using Dikjstra");
+        dikjstraJMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMenuItem2ActionPerformed(evt);
+                dikjstraJMenuItemActionPerformed(evt);
             }
         });
-        algorithmsJMenu.add(jMenuItem2);
+        algorithmsJMenu.add(dikjstraJMenuItem);
 
         jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem1.setMnemonic('F');
@@ -483,17 +481,21 @@ public class AllPairsGUI extends javax.swing.JFrame
             readFromFile(edgesFile);
             createGraph();  //create the graph
             
-            // Run algorithms
+            // Run Dijkstra's algorithm
             long start = System.nanoTime();
             runDijkstraAllPairs(graph);
             long end = System.nanoTime();
             dijkstraTime = (end - start) / 1_000_000.0; // convert to ms
             dijkstraOutputBuffer.append(String.format("Dijkstra Total Time: %.3f ms%n", dijkstraTime));
             
+            // Run Floyd-Warshall algorithm
             start = System.nanoTime();
             runFWAllPairs(graph);
             end = System.nanoTime();
             fwTime = (end - start) / 1_000_000.0; // convert to ms
+            floydOutputBuffer.append(String.format("\nFloyd-Warshall Total Time: %.3f ms%n", fwTime));
+            
+            // Run A* algorithm
             
             appendTimesToResults();
             resultsJTextArea.setText(output.toString());
@@ -516,20 +518,20 @@ public class AllPairsGUI extends javax.swing.JFrame
     }//GEN-LAST:event_dijkstraJButtonActionPerformed
 
     private void fwJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJButtonActionPerformed
-        new Display("Floyd-Warshall Algorithm", output).setVisible(true);
+        new Display("Floyd-Warshall Algorithm", floydOutputBuffer).setVisible(true);
     }//GEN-LAST:event_fwJButtonActionPerformed
 
     private void aStarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_aStarJButtonActionPerformed
 
-    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+    private void dikjstraJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dikjstraJMenuItemActionPerformed
         dijkstraJButton.doClick();
         
         if (!dijkstraJButton.isEnabled())
             JOptionPane.showMessageDialog(null, "Please generate the graph first.",
                     "Graph Not Created", JOptionPane.WARNING_MESSAGE);
-    }//GEN-LAST:event_jMenuItem2ActionPerformed
+    }//GEN-LAST:event_dikjstraJMenuItemActionPerformed
 
     private void newJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newJMenuItemActionPerformed
         try
@@ -720,21 +722,20 @@ public class AllPairsGUI extends javax.swing.JFrame
             }
             dijkstraOutputBuffer.append("\n");
         }
-        
-//        dijkstraOutputBuffer.append(String.format("Dijkstra Total Time: %.3f ms%n", dijkstraTime));
 
         return dijkstraOutputBuffer;
     }
     
     private StringBuffer runFWAllPairs(WeightedGraph<Integer> graph) 
     {
+        floydOutputBuffer = new StringBuffer();
         try 
         {
             FloydWarshall fw = new FloydWarshall(graph);
             int n = graph.getSize();
             
-            output.append("\n========== FLOYD–WARSHALL ALL-PAIRS ==========\n");
-            output.append("Distance matrix:\n");
+            floydOutputBuffer.append("========== FLOYD–WARSHALL ALL-PAIRS ==========\n");
+            floydOutputBuffer.append("Distance matrix:\n");
             
             // Print distance matrix
             for (int i = 0; i < n; i++) 
@@ -742,15 +743,15 @@ public class AllPairsGUI extends javax.swing.JFrame
                 for (int j = 0; j < n; j++) 
                 {                    
                     if (fw.dist[i][j] == Double.POSITIVE_INFINITY)
-                        output.append(String.format("%8s", "∞"));
+                        floydOutputBuffer.append(String.format("%8s", "∞"));
                     else 
-                        output.append(String.format("%8.0f", fw.dist[i][j]));
+                        floydOutputBuffer.append(String.format("%8.0f", fw.dist[i][j]));
                 }
-                output.append("\n");
+                floydOutputBuffer.append("\n");
             }
             
             // Print paths
-            output.append("\nShortest paths (FW):\n");
+            floydOutputBuffer.append("\nShortest paths (FW):\n");
             
             for (int u = 0; u < n; u++) 
             {
@@ -760,23 +761,23 @@ public class AllPairsGUI extends javax.swing.JFrame
                     
                     if (fw.next[u][v] == -1) 
                     {
-                        output.append("No path from ").append(u).append(" to ")
+                        floydOutputBuffer.append("No path from ").append(u).append(" to ")
                                 .append(v).append("\n");
                         continue;
                     }
                     
-                    output.append("FW ").append(u).append(" -> ").append(v).append(": ");
+                    floydOutputBuffer.append("FW ").append(u).append(" -> ").append(v).append(": ");
                     
                     int current = u;
-                    output.append(current);
+                    floydOutputBuffer.append(current);
                     
                     while (current != v) 
                     {
                         current = fw.next[current][v];
-                        output.append(" -> ").append(current);
+                        floydOutputBuffer.append(" -> ").append(current);
                     }
                     
-                    output.append("\tCost = ").append((int) fw.dist[u][v]).append("\n");
+                    floydOutputBuffer.append("\tCost = ").append((int) fw.dist[u][v]).append("\n");
                 }   
             }   
         }
@@ -791,7 +792,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     
     private void appendTimesToResults() 
     {
-        output.append("\nAlgorithm Runtime Summary:\n");
+        output.append("Algorithm Runtime Summary:\n");
         output.append("------------------------------------\n");
         output.append("Dijkstra:        ").append(dijkstraTime).append(" ms\n");
         output.append("Floyd-Warshall:  ").append(fwTime).append(" ms\n");
@@ -806,6 +807,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     private javax.swing.JMenu algorithmsJMenu;
     private javax.swing.JPanel controlJPanel;
     private javax.swing.JButton dijkstraJButton;
+    private javax.swing.JMenuItem dikjstraJMenuItem;
     private javax.swing.JLabel fileJLabel;
     private javax.swing.JMenu fileJMenu;
     private javax.swing.JPopupMenu.Separator fileJSeparator;
@@ -814,7 +816,6 @@ public class AllPairsGUI extends javax.swing.JFrame
     private javax.swing.JButton goJButton;
     private javax.swing.JMenu helpMenu;
     private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JMenuItem newJMenuItem;
