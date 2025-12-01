@@ -678,10 +678,10 @@ public class AllPairsGUI extends javax.swing.JFrame
     
     private StringBuffer runDijkstraAllPairs(WeightedGraph<Integer> graph) 
     {
-        StringBuffer sb = new StringBuffer();
+        output = new StringBuffer();
         int n = graph.getSize();
         
-        sb.append("========== DIJKSTRA ALL-PAIRS ==========\n\n");
+        output.append("========== DIJKSTRA ALL-PAIRS ==========\n\n");
         
         long startTime = System.nanoTime();
         
@@ -689,7 +689,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         {
             WeightedGraph<Integer>.ShortestPathTree tree = graph.getShortestPath(src);
 
-            sb.append("From source ").append(graph.getVertex(src)).append(":\n");
+            output.append("From source ").append(graph.getVertex(src)).append(":\n");
 
             for (int dst = 0; dst < n; dst++) 
             {
@@ -698,17 +698,22 @@ public class AllPairsGUI extends javax.swing.JFrame
                 List<Integer> path = tree.getPath(dst);
                 double cost = tree.getCost(dst);
 
-                sb.append("Dijkstra ").append(src).append(" -> ").append(dst).append(": ");
-                sb.append(path).append("    Cost = ").append(cost).append("\n");
+                output.append("Dijkstra ").append(src).append(" -> ").append(dst).append(": ");
+                output.append(path).append("    Cost = ").append(cost).append("\n");
             }
-            sb.append("\n");
+            output.append("\n");
         }
 
         long endTime = System.nanoTime();
         this.dijkstraTime = (endTime - startTime) / 1_000_000.0;
-        sb.append(String.format("Dijkstra Total Time: %.3f ms%n", this.dijkstraTime));
+        output.append(String.format("Dijkstra Total Time: %.3f ms%n", this.dijkstraTime));
 
-        return sb;
+        return this.output;
+    }
+    
+    private void runFWAllPairs(WeightedGraph<Integer> graph) 
+    {
+        // TODO: Complete method
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
