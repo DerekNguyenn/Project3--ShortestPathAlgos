@@ -20,7 +20,7 @@ public class AllPairsShortestPaths
         int n = getVertexCount(edges);
         WeightedGraph graph = new WeightedGraph<>(edges, n);
         
-        System.out.println("\nGraph has " + n + " vertices.\n");
+        System.out.println("\nGraph loaded with " + n + " vertices.\n");
         printAdjList(graph);
         
         // Floyd-Warshall All-Pairs
@@ -28,22 +28,33 @@ public class AllPairsShortestPaths
         FloydWarshall fw = new FloydWarshall(graph);
         fw.printMatrix();
         
+        System.out.println("\nShortest paths (FW):");
+        for (int u = 0; u < n; u++) 
+        {
+            for (int v = 0; v < n; v++) 
+            {
+//                System.out.print("FW " + u + " -> " + v + ": ");
+                fw.printPath(u, v);
+//                System.out.println("    Cost = " + fw.dist[u][v]);
+            }
+            
+        }
+        
         // Djikstra All-Pairs
         System.out.println("\n========== DIKJSTRA ALL-PAIRS ==========");
         for (int s = 0; s < n; s++) 
         {
-            System.out.println("\nAll shortest paths from " + s + " with costs are:");
+            System.out.println("\nFrom source " + s + ": ");
             WeightedGraph<Integer>.ShortestPathTree tree = graph.getShortestPath(s);
             
             for (int v = 0; v < n; v++) 
             {
                 List<Integer> path = tree.getPath(v);
-                System.out.print("A path from " + s + " to " + v + ": ");
+                System.out.print("Dijkstra " + s + " -> " + v + ": ");
                 
-                for (int x : path) 
-                    System.out.print(x + " ");
+                tree.printPath(v);
                 
-                System.out.println("(cost: " + tree.getCost(v) + ")");
+                System.out.println(" Cost = " + tree.getCost(v));
             }
         }
         
@@ -53,7 +64,7 @@ public class AllPairsShortestPaths
         
         for (int s = 0; s < n; s++) 
         {
-            System.out.println("\nAll shortest paths from " + s + " with costs are:");
+            System.out.println("\nFrom source " + s + ":");
             
             for (int v = 0; v < n; v++) 
             {
@@ -66,7 +77,7 @@ public class AllPairsShortestPaths
                     
                     if (s != v && path.size() == 1) 
                     {
-                        System.out.println("A path from " + s + " to " + v + ": No path exists.");
+                        System.out.println("A* A path from " + s + " to " + v + "does not exist.");
                         continue;
                     }
                     
@@ -74,16 +85,17 @@ public class AllPairsShortestPaths
                 }
                 catch (Exception ex) 
                 {
-                    System.out.println("A path from " + s + " to " + v + " Error computing path.");
+                    System.out.println("A* " + s + " -> " + v + ": Error computing path.");
                     continue;
                 }
                 
                 // Print the path
-                System.out.print("A path from " + s + " to " + v + ": ");
-                for (int x : path)
-                    System.out.print(x + " ");
+                System.out.print("A* " + s + " -> " + v + ": Path = ");
+//                for (int x : path)
+//                    System.out.print(x + " ");
+                System.out.print(path);
 
-                System.out.println(" (cost: " + cost + ")");
+                System.out.println(" Cost = " + cost);
             }
         }
     }
@@ -156,7 +168,7 @@ public class AllPairsShortestPaths
             System.out.print("(" + u + "): ");
             for (AbstractGraph.Edge edge : graph.neighbors.get(u)) 
             {
-                System.out.print("(" + edge.u + ", " + edge.v + "," +
+                System.out.print("(" + edge.u + ", " + edge.v + ", " +
                         ((WeightedEdge)edge).weight + ") ");                
             }
             System.out.println();

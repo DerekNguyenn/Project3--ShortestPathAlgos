@@ -75,10 +75,10 @@ public class FloydWarshall
         while (current != v) 
         {
             current = next[current][v];
-            System.out.print(current + " ");
+            System.out.print(" -> " + current);
         }
 
-        System.out.println("   Cost = " + dist[u][v]);
+        System.out.println("\tCost = " + (int) dist[u][v]);
     }
     
     public void printMatrix() 
