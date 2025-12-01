@@ -36,7 +36,11 @@ public class AllPairsGUI extends javax.swing.JFrame
     private List<WeightedEdge> list; 
     private WeightedGraph<Integer> graph;
     private int numberOfVertices = 0, index = 0;
-    private boolean isConnected = false;
+//    private boolean isConnected = false;
+    private double dijkstraTime;
+    private double floydTime;
+    private double aStarTime;
+
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -476,7 +480,10 @@ public class AllPairsGUI extends javax.swing.JFrame
 
     private void dijkstraJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButtonActionPerformed
         StringBuffer output = runDijkstraAllPairs(graph);
-        new Display(output).setVisible(true);
+        new Display("Dijksra's Algorithm", output).setVisible(true);
+        // Remove previous Dijkstra timing line
+        clearTimes("Dijkstra Time:");
+        resultsJTextArea.append(String.format("\nDijkstra Time: %.3f ms\n", this.dijkstraTime));
     }//GEN-LAST:event_dijkstraJButtonActionPerformed
 
     private void fwJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJButtonActionPerformed
@@ -613,6 +620,20 @@ public class AllPairsGUI extends javax.swing.JFrame
         });
     }
     
+    private void clearTimes(String algorithmName) 
+    {
+        String text = resultsJTextArea.getText();
+        String[] lines = text.split("\n");
+        
+        StringBuilder sb = new StringBuilder();
+        for (String line : lines) {
+            if (!line.startsWith(algorithmName)) {
+                sb.append(line).append("\n");
+            }
+        }
+        resultsJTextArea.setText(sb.toString());
+    }
+    
     private StringBuffer runDijkstraAllPairs(WeightedGraph<Integer> graph) 
     {
         StringBuffer sb = new StringBuffer();
@@ -642,8 +663,8 @@ public class AllPairsGUI extends javax.swing.JFrame
         }
 
         long endTime = System.nanoTime();
-        double ms = (endTime - startTime) / 1_000_000.0;
-        sb.append(String.format("Dijkstra Total Time: %.3f ms%n", ms));
+        this.dijkstraTime = (endTime - startTime) / 1_000_000.0;
+        sb.append(String.format("Dijkstra Total Time: %.3f ms%n", this.dijkstraTime));
 
         return sb;
     }
