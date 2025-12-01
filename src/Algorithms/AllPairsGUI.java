@@ -129,6 +129,10 @@ public class AllPairsGUI extends javax.swing.JFrame
         resultsScrollPane = new javax.swing.JScrollPane();
         resultsJTextArea = new javax.swing.JTextArea();
         quitJButton = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        dijkstraJButton = new javax.swing.JButton();
+        dijkstraJButton1 = new javax.swing.JButton();
+        dijkstraJButton2 = new javax.swing.JButton();
         personJMenuBar = new javax.swing.JMenuBar();
         fileJMenu = new javax.swing.JMenu();
         showPictureOfGraphsJMenuItem = new javax.swing.JMenuItem();
@@ -149,7 +153,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         titleJLabel.setFont(new java.awt.Font("Tempus Sans ITC", 2, 42)); // NOI18N
         titleJLabel.setForeground(new java.awt.Color(0, 102, 102));
         titleJLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/Cities_small.png"))); // NOI18N
-        titleJLabel.setText("Shortest Paths ");
+        titleJLabel.setText("Shortest Paths Algorithms");
 
         fileJLabel.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
         fileJLabel.setText("Select File:");
@@ -190,6 +194,44 @@ public class AllPairsGUI extends javax.swing.JFrame
                 quitJButtonActionPerformed(evt);
             }
         });
+
+        jPanel1.setLayout(new java.awt.GridLayout(1, 3, 15, 0));
+
+        dijkstraJButton.setBackground(new java.awt.Color(255, 255, 204));
+        dijkstraJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        dijkstraJButton.setMnemonic('g');
+        dijkstraJButton.setText("Dijkstra");
+        dijkstraJButton.setToolTipText("Show results");
+        dijkstraJButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dijkstraJButtonActionPerformed(evt);
+            }
+        });
+        jPanel1.add(dijkstraJButton);
+
+        dijkstraJButton1.setBackground(new java.awt.Color(255, 255, 204));
+        dijkstraJButton1.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        dijkstraJButton1.setMnemonic('g');
+        dijkstraJButton1.setText("Floyd-Warshall");
+        dijkstraJButton1.setToolTipText("Show results");
+        dijkstraJButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dijkstraJButton1ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(dijkstraJButton1);
+
+        dijkstraJButton2.setBackground(new java.awt.Color(255, 255, 204));
+        dijkstraJButton2.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        dijkstraJButton2.setMnemonic('g');
+        dijkstraJButton2.setText("A*");
+        dijkstraJButton2.setToolTipText("Show results");
+        dijkstraJButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dijkstraJButton2ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(dijkstraJButton2);
 
         fileJMenu.setMnemonic('F');
         fileJMenu.setText("File");
@@ -285,10 +327,12 @@ public class AllPairsGUI extends javax.swing.JFrame
                         .addComponent(quitJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(16, 16, 16)
-                        .addComponent(resultsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 856, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(resultsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 856, Short.MAX_VALUE)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(130, 130, 130)
-                        .addComponent(titleJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 581, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(titleJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 694, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(20, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -304,8 +348,10 @@ public class AllPairsGUI extends javax.swing.JFrame
                     .addComponent(controlJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(quitJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(resultsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 447, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(resultsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
@@ -414,6 +460,18 @@ public class AllPairsGUI extends javax.swing.JFrame
                 "Cannot create graph", JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_goJButtonActionPerformed
+
+    private void dijkstraJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dijkstraJButtonActionPerformed
+
+    private void dijkstraJButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dijkstraJButton1ActionPerformed
+
+    private void dijkstraJButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dijkstraJButton2ActionPerformed
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -537,6 +595,9 @@ public class AllPairsGUI extends javax.swing.JFrame
     private javax.swing.JMenuItem aboutJMenuItem;
     private javax.swing.JMenu algorithmsJMenu;
     private javax.swing.JPanel controlJPanel;
+    private javax.swing.JButton dijkstraJButton;
+    private javax.swing.JButton dijkstraJButton1;
+    private javax.swing.JButton dijkstraJButton2;
     private javax.swing.JLabel fileJLabel;
     private javax.swing.JMenu fileJMenu;
     private javax.swing.JPopupMenu.Separator fileJSeparator;
@@ -546,6 +607,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JMenuBar personJMenuBar;
     private javax.swing.JMenuItem printMenuItem;
     private javax.swing.JButton quitJButton;
