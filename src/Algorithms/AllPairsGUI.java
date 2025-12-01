@@ -40,7 +40,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     private int numberOfVertices = 0, index = 0;
 //    private boolean isConnected = false;
     private double dijkstraTime;
-    private double floydTime;
+    private double fwTime;
     private double aStarTime;
 
     
@@ -490,15 +490,19 @@ public class AllPairsGUI extends javax.swing.JFrame
     }//GEN-LAST:event_goJButtonActionPerformed
 
     private void dijkstraJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButtonActionPerformed
-        StringBuffer output = runDijkstraAllPairs(graph);
-        new Display("Dijksra's Algorithm", output).setVisible(true);
+        output = runDijkstraAllPairs(graph);
+        new Display("Dijkstra's Algorithm", output).setVisible(true);
         // Remove previous Dijkstra timing line
         clearTimes("Dijkstra Time:");
-        resultsJTextArea.append(String.format("\nDijkstra Time: %.3f ms\n", this.dijkstraTime));
+        resultsJTextArea.append(String.format("\nDijkstra Time: %.3f ms", this.dijkstraTime));
     }//GEN-LAST:event_dijkstraJButtonActionPerformed
 
     private void fwJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJButtonActionPerformed
-        // TODO add your handling code here:
+        output = new StringBuffer();
+        output.append(runFWAllPairs(graph));
+        new Display("Floyd-Warshall Algorithm", output).setVisible(true);
+        clearTimes("Floyd-Warshall Time:");
+        resultsJTextArea.append(String.format("\nFloyd-Warshall Time: %.3f ms", this.fwTime));
     }//GEN-LAST:event_fwJButtonActionPerformed
 
     private void aStarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJButtonActionPerformed
@@ -665,6 +669,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     private void clearTimes(String algorithmName) 
     {
         String text = resultsJTextArea.getText();
+        
         String[] lines = text.split("\n");
         
         StringBuilder sb = new StringBuilder();
@@ -708,12 +713,70 @@ public class AllPairsGUI extends javax.swing.JFrame
         this.dijkstraTime = (endTime - startTime) / 1_000_000.0;
         output.append(String.format("Dijkstra Total Time: %.3f ms%n", this.dijkstraTime));
 
-        return this.output;
+        return output;
     }
     
-    private void runFWAllPairs(WeightedGraph<Integer> graph) 
+    private StringBuffer runFWAllPairs(WeightedGraph<Integer> graph) 
     {
-        // TODO: Complete method
+        try 
+        {
+            FloydWarshall fw = new FloydWarshall(graph);
+            int n = graph.getSize();
+            
+            output.append("\n========== FLOYD–WARSHALL ALL-PAIRS ==========\n");
+            output.append("Distance matrix:\n");
+            
+            // Print distance matrix
+            for (int i = 0; i < n; i++) 
+            {
+                for (int j = 0; j < n; j++) 
+                {                    
+                    if (fw.dist[i][j] == Double.POSITIVE_INFINITY)
+                        output.append(String.format("%8s", "∞"));
+                    else 
+                        output.append(String.format("%8.0f", fw.dist[i][j]));
+                }
+                output.append("\n");
+            }
+            
+            // Print paths
+            output.append("\nShortest paths (FW):\n");
+            
+            for (int u = 0; u < n; u++) 
+            {
+                for (int v = 0; v < n; v++) 
+                {
+                    if (u == v) continue; // skip self-paths
+                    
+                    if (fw.next[u][v] == -1) 
+                    {
+                        output.append("No path from ").append(u).append(" to ")
+                                .append(v).append("\n");
+                        continue;
+                    }
+                    
+                    output.append("FW ").append(u).append(" -> ").append(v).append(": ");
+                    
+                    int current = u;
+                    output.append(current);
+                    
+                    while (current != v) 
+                    {
+                        current = fw.next[current][v];
+                        output.append(" -> ").append(current);
+                    }
+                    
+                    output.append("\tCost = ").append((int) fw.dist[u][v]).append("\n");
+                }   
+            }   
+        }
+        catch (Exception ex) 
+        {
+            JOptionPane.showMessageDialog(null, "Error computing Floyd-Warshall.",
+                    "Floyd-Warshall Error", JOptionPane.ERROR_MESSAGE);
+            
+        }
+        return output;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
