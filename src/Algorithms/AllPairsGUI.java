@@ -131,8 +131,8 @@ public class AllPairsGUI extends javax.swing.JFrame
         quitJButton = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         dijkstraJButton = new javax.swing.JButton();
-        dijkstraJButton1 = new javax.swing.JButton();
-        dijkstraJButton2 = new javax.swing.JButton();
+        fwJButton = new javax.swing.JButton();
+        aStarJButton = new javax.swing.JButton();
         personJMenuBar = new javax.swing.JMenuBar();
         fileJMenu = new javax.swing.JMenu();
         showPictureOfGraphsJMenuItem = new javax.swing.JMenuItem();
@@ -140,8 +140,8 @@ public class AllPairsGUI extends javax.swing.JFrame
         printMenuItem = new javax.swing.JMenuItem();
         quitJMenuItem = new javax.swing.JMenuItem();
         algorithmsJMenu = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
+        jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem3 = new javax.swing.JMenuItem();
         helpMenu = new javax.swing.JMenu();
         aboutJMenuItem = new javax.swing.JMenuItem();
@@ -202,6 +202,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         dijkstraJButton.setMnemonic('g');
         dijkstraJButton.setText("Dijkstra");
         dijkstraJButton.setToolTipText("Show results");
+        dijkstraJButton.setEnabled(false);
         dijkstraJButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 dijkstraJButtonActionPerformed(evt);
@@ -209,29 +210,31 @@ public class AllPairsGUI extends javax.swing.JFrame
         });
         jPanel1.add(dijkstraJButton);
 
-        dijkstraJButton1.setBackground(new java.awt.Color(255, 255, 204));
-        dijkstraJButton1.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        dijkstraJButton1.setMnemonic('g');
-        dijkstraJButton1.setText("Floyd-Warshall");
-        dijkstraJButton1.setToolTipText("Show results");
-        dijkstraJButton1.addActionListener(new java.awt.event.ActionListener() {
+        fwJButton.setBackground(new java.awt.Color(255, 255, 204));
+        fwJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        fwJButton.setMnemonic('g');
+        fwJButton.setText("Floyd-Warshall");
+        fwJButton.setToolTipText("Show results");
+        fwJButton.setEnabled(false);
+        fwJButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                dijkstraJButton1ActionPerformed(evt);
+                fwJButtonActionPerformed(evt);
             }
         });
-        jPanel1.add(dijkstraJButton1);
+        jPanel1.add(fwJButton);
 
-        dijkstraJButton2.setBackground(new java.awt.Color(255, 255, 204));
-        dijkstraJButton2.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        dijkstraJButton2.setMnemonic('g');
-        dijkstraJButton2.setText("A*");
-        dijkstraJButton2.setToolTipText("Show results");
-        dijkstraJButton2.addActionListener(new java.awt.event.ActionListener() {
+        aStarJButton.setBackground(new java.awt.Color(255, 255, 204));
+        aStarJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        aStarJButton.setMnemonic('g');
+        aStarJButton.setText("A*");
+        aStarJButton.setToolTipText("Show results");
+        aStarJButton.setEnabled(false);
+        aStarJButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                dijkstraJButton2ActionPerformed(evt);
+                aStarJButtonActionPerformed(evt);
             }
         });
-        jPanel1.add(dijkstraJButton2);
+        jPanel1.add(aStarJButton);
 
         fileJMenu.setMnemonic('F');
         fileJMenu.setText("File");
@@ -273,17 +276,22 @@ public class AllPairsGUI extends javax.swing.JFrame
         algorithmsJMenu.setText("Algorithms");
         algorithmsJMenu.setToolTipText("");
 
+        jMenuItem2.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        jMenuItem2.setMnemonic('D');
+        jMenuItem2.setText("Dikjstra");
+        jMenuItem2.setToolTipText("View shortest paths using Dikjstra");
+        jMenuItem2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem2ActionPerformed(evt);
+            }
+        });
+        algorithmsJMenu.add(jMenuItem2);
+
         jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem1.setMnemonic('F');
         jMenuItem1.setText("Floyd-Warshall");
         jMenuItem1.setToolTipText("View shortest paths using Floyd-Warshall");
         algorithmsJMenu.add(jMenuItem1);
-
-        jMenuItem2.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem2.setMnemonic('D');
-        jMenuItem2.setText("Dikjstra");
-        jMenuItem2.setToolTipText("View shortest paths using Dikjstra");
-        algorithmsJMenu.add(jMenuItem2);
 
         jMenuItem3.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem3.setMnemonic('A');
@@ -452,6 +460,11 @@ public class AllPairsGUI extends javax.swing.JFrame
             edgesFile = "./src/Data/Edges" + index + ".txt";
             readFromFile(edgesFile);
             createGraph();      //create the graph and decide if connected
+            
+            // Enable algorithm buttons
+            dijkstraJButton.setEnabled(true);
+            fwJButton.setEnabled(true);
+            aStarJButton.setEnabled(true);
         }
         catch(Exception exp)
         {
@@ -462,16 +475,25 @@ public class AllPairsGUI extends javax.swing.JFrame
     }//GEN-LAST:event_goJButtonActionPerformed
 
     private void dijkstraJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButtonActionPerformed
-        // TODO add your handling code here:
+        StringBuffer output = runDijkstraAllPairs(graph);
+        new Display(output).setVisible(true);
     }//GEN-LAST:event_dijkstraJButtonActionPerformed
 
-    private void dijkstraJButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButton1ActionPerformed
+    private void fwJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_dijkstraJButton1ActionPerformed
+    }//GEN-LAST:event_fwJButtonActionPerformed
 
-    private void dijkstraJButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButton2ActionPerformed
+    private void aStarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_dijkstraJButton2ActionPerformed
+    }//GEN-LAST:event_aStarJButtonActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        dijkstraJButton.doClick();
+        
+        if (!dijkstraJButton.isEnabled())
+            JOptionPane.showMessageDialog(null, "Please generate the graph first.",
+                    "Graph Not Created", JOptionPane.WARNING_MESSAGE);
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -590,18 +612,53 @@ public class AllPairsGUI extends javax.swing.JFrame
             }
         });
     }
+    
+    private StringBuffer runDijkstraAllPairs(WeightedGraph<Integer> graph) 
+    {
+        StringBuffer sb = new StringBuffer();
+        int n = graph.getSize();
+        
+        sb.append("========== DIJKSTRA ALL-PAIRS ==========\n\n");
+        
+        long startTime = System.nanoTime();
+        
+        for (int src = 0; src < n; src++) 
+        {
+            WeightedGraph<Integer>.ShortestPathTree tree = graph.getShortestPath(src);
+
+            sb.append("From source ").append(graph.getVertex(src)).append(":\n");
+
+            for (int dst = 0; dst < n; dst++) 
+            {
+                if (src == dst) continue;  // skip self-paths
+
+                List<Integer> path = tree.getPath(dst);
+                double cost = tree.getCost(dst);
+
+                sb.append("Dijkstra ").append(src).append(" -> ").append(dst).append(": ");
+                sb.append(path).append("    Cost = ").append(cost).append("\n");
+            }
+            sb.append("\n");
+        }
+
+        long endTime = System.nanoTime();
+        double ms = (endTime - startTime) / 1_000_000.0;
+        sb.append(String.format("Dijkstra Total Time: %.3f ms%n", ms));
+
+        return sb;
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton aStarJButton;
     private javax.swing.JMenuItem aboutJMenuItem;
     private javax.swing.JMenu algorithmsJMenu;
     private javax.swing.JPanel controlJPanel;
     private javax.swing.JButton dijkstraJButton;
-    private javax.swing.JButton dijkstraJButton1;
-    private javax.swing.JButton dijkstraJButton2;
     private javax.swing.JLabel fileJLabel;
     private javax.swing.JMenu fileJMenu;
     private javax.swing.JPopupMenu.Separator fileJSeparator;
     private javax.swing.JComboBox<String> filesJComboBox;
+    private javax.swing.JButton fwJButton;
     private javax.swing.JButton goJButton;
     private javax.swing.JMenu helpMenu;
     private javax.swing.JMenuItem jMenuItem1;
