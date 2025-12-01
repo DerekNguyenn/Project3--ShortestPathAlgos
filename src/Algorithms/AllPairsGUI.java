@@ -31,12 +31,10 @@ import javax.swing.JOptionPane;
 *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 public class AllPairsGUI extends javax.swing.JFrame
 {
-    private String edgesFile = "src/Data/WeightedEdges0.txt";
+    private String edgesFile = "src/Data/Edges0.txt";
     private StringBuffer output = new StringBuffer();
     private List<WeightedEdge> list; 
-    private Graph<String> graph;   
-    private Map<Integer, String> citiesHashMap = new HashMap<Integer, String>();
-    private List<String> cityNames;
+    private WeightedGraph<Integer> graph;
     private int numberOfVertices = 0, index = 0;
     private boolean isConnected = false;
     
@@ -58,8 +56,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         //set default button
         this.getRootPane().setDefaultButton(goJButton);    
         list = new ArrayList<WeightedEdge>();  
-        graph = new WeightedGraph<String>(list, numberOfVertices);     
-        cityNames = new ArrayList<>();
+        graph = new WeightedGraph<Integer>(list, numberOfVertices);     
     }
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -107,7 +104,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         catch(FileNotFoundException fnexp)
         {
             JOptionPane.showMessageDialog(null, "Input error -- File not found.",
-                    "File Not Found Error!", JOptionPane.ERROR_MESSAGE);   
+                    "File Not Found Error!", JOptionPane.ERROR_MESSAGE);
         }
         catch (Exception exp) 
         {
@@ -435,36 +432,19 @@ public class AllPairsGUI extends javax.swing.JFrame
         resultsJTextArea.setText("");
         output = new StringBuffer();
 
-        output.append("The number of vertices is " + numberOfVertices + 
-            ".\nHere are the weighted edges:\n");
+        output.append("The number of vertices is " + numberOfVertices + ".\n");
+        output.append("Here are the weighted edges:\n\n");
 
-        WeightedGraph<String> graph = new WeightedGraph<String>(cityNames,list);
-        output.append(graph.displayEdges().toString()+ "\n");
-        //Change starting city (default: San Francisco) to a different city
-        index = graph.getIndex("San Francisco");
-        WeightedGraph<String>.ShortestPathTree tree =
-                graph.getShortestPath(index);
-        //check if connected; getNumberOfVerticesFound = size of
-        if (tree.getNumberOfVerticesFound() == numberOfVertices)
-        {
-            output.append("The graph is connected.\n");
-            isConnected = true;
-            //tree.printAllPaths();
-            output.delete(output.length() - 1, output.length());
-            output.append("\n\nList of edges by city name from a given vertex:\n");
-            output.append(displayEdges(graph));
-            //output.append("\n");
-            output.append(tree.displayAllPaths());
-            resultsJTextArea.setText(output.toString());
-            //display results in Display JDialog
-            Display myDisplay = new Display(output);
-            myDisplay.setVisible(true);
-        }
-        else 
-        {
-            output.append("The graph is not connected.\n");
-            isConnected = false;
-        }
+        // Build graph using numeric vertex labels (0..n-1)
+        WeightedGraph<Integer> graph = new WeightedGraph<>(list, numberOfVertices);
+        this.graph = graph;
+
+        // Append adjacency list
+        output.append(graph.displayEdges());
+        output.append("\n");
+
+        // Display in GUI
+        resultsJTextArea.setText(output.toString());
     }
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -477,25 +457,25 @@ public class AllPairsGUI extends javax.swing.JFrame
      * History Log      
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-    private String displayEdges(WeightedGraph graph)
-    {
-        StringBuilder output = new StringBuilder();
-        for (int u = 0; u < graph.neighbors.size() ; u++)       //u = 0,1,2,...11
-        {
-            output.append(graph.getVertex(u) + " (" + citiesHashMap.get(u) + "): ");
-            ArrayList<WeightedEdge> tempEdge = new ArrayList();
-            tempEdge = (ArrayList) graph.neighbors.get(u);
-            for(int j = 0; j < tempEdge.size(); j++)
-            {
-                WeightedEdge e = tempEdge.get(j);
-                output.append("(" + citiesHashMap.get(e.u) +
-                                ", " + citiesHashMap.get(e.v) +
-                                ", " + e.weight + ")");
-            }
-            output.append('\n');
-        }
-        return output.toString();
-    }
+//    private String displayEdges(WeightedGraph graph)
+//    {
+//        StringBuilder output = new StringBuilder();
+//        for (int u = 0; u < graph.neighbors.size() ; u++)       //u = 0,1,2,...11
+//        {
+//            output.append(graph.getVertex(u) + " (" + citiesHashMap.get(u) + "): ");
+//            ArrayList<WeightedEdge> tempEdge = new ArrayList();
+//            tempEdge = (ArrayList) graph.neighbors.get(u);
+//            for(int j = 0; j < tempEdge.size(); j++)
+//            {
+//                WeightedEdge e = tempEdge.get(j);
+//                output.append("(" + citiesHashMap.get(e.u) +
+//                                ", " + citiesHashMap.get(e.v) +
+//                                ", " + e.weight + ")");
+//            }
+//            output.append('\n');
+//        }
+//        return output.toString();
+//    }
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     *<pre>
