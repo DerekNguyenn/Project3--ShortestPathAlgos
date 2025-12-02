@@ -99,7 +99,7 @@ public class WeightedGraph<V> extends AbstractGraph<V>
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
      * Method       displayEdges
-     * Description  Return the edges as a String.
+     * Description  Return the edges with weights as a String.
      * Date         4/5/2021
      * History Log  7/18/2018, 5/7/2020
      * @author      <i>Niko Culevski</i>
@@ -111,11 +111,10 @@ public class WeightedGraph<V> extends AbstractGraph<V>
         StringBuilder output = new StringBuilder();
         for (int u = 0; u < neighbors.size(); u++) 
         {
-            output.append(getVertex(u) + " (" + u + "): ");
+            output.append(getVertex(u) + ": ");
             for (Edge edge: neighbors.get(u)) 
             {
-                output.append("(" + edge.u +
-                  ", " + edge.v + ", " + ((WeightedEdge)edge).weight + ") ");
+                output.append(edge.v + "(" + ((WeightedEdge)edge).weight + ") ");
             }
             output.append('\n');
         }

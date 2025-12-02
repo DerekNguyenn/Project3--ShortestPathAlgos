@@ -498,10 +498,11 @@ public class AllPairsGUI extends javax.swing.JFrame
             runAStarAllPairs(graph);
             end = System.nanoTime();
             aStarTime = (end - start) / 1_000_000.0; // convert to ms
-            aStarOutputBuffer.append(String.format("\nA* Total Time: %.3f ms%n", aStarTime));
+            aStarOutputBuffer.append(String.format("A* Total Time: %.3f ms%n", aStarTime));
             
             appendTimesToResults();
             resultsJTextArea.setText(output.toString());
+            resultsJTextArea.setCaretPosition(0);
             
             // Enable algorithm buttons
             dijkstraJButton.setEnabled(true);
@@ -584,8 +585,8 @@ public class AllPairsGUI extends javax.swing.JFrame
         resultsJTextArea.setText("");
         output = new StringBuffer();
 
-        output.append("The number of vertices is " + numberOfVertices + ".\n");
-        output.append("Here are the weighted edges:\n\n");
+        output.append("Graph loaded with " + numberOfVertices + ".\n");
+        output.append("\nAdjacency List:\n");
 
         // Build graph using numeric vertex labels (0..n-1)
         WeightedGraph<Integer> graph = new WeightedGraph<>(list, numberOfVertices);
@@ -767,7 +768,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                         continue;
                     }
                     
-                    floydOutputBuffer.append("FW ").append(u).append(" -> ").append(v).append(": ");
+                    floydOutputBuffer.append("FW ").append(u).append(" to ").append(v).append(": ");
                     
                     int current = u;
                     floydOutputBuffer.append(current);
@@ -792,6 +793,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     
     private void runAStarAllPairs(WeightedGraph<Integer> graph) 
     {
+        aStarOutputBuffer = new StringBuffer();
         int n = graph.getSize();
         AStar aStar = new AStar(graph);
         
