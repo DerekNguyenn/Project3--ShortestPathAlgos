@@ -150,9 +150,9 @@ public class AllPairsGUI extends javax.swing.JFrame
         printMenuItem = new javax.swing.JMenuItem();
         quitJMenuItem = new javax.swing.JMenuItem();
         algorithmsJMenu = new javax.swing.JMenu();
-        dikjstraJMenuItem = new javax.swing.JMenuItem();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenuItem3 = new javax.swing.JMenuItem();
+        dijkstraJMenuItem = new javax.swing.JMenuItem();
+        fwJMenuItem = new javax.swing.JMenuItem();
+        aStarJMenuItem = new javax.swing.JMenuItem();
         helpMenu = new javax.swing.JMenu();
         aboutJMenuItem = new javax.swing.JMenuItem();
 
@@ -198,7 +198,7 @@ public class AllPairsGUI extends javax.swing.JFrame
 
         dijkstraJButton.setBackground(new java.awt.Color(255, 255, 204));
         dijkstraJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        dijkstraJButton.setMnemonic('d');
+        dijkstraJButton.setMnemonic('D');
         dijkstraJButton.setText("Dijkstra");
         dijkstraJButton.setToolTipText("Show results of Dijkstra's algorithm");
         dijkstraJButton.setEnabled(false);
@@ -294,28 +294,41 @@ public class AllPairsGUI extends javax.swing.JFrame
         algorithmsJMenu.setText("Algorithms");
         algorithmsJMenu.setToolTipText("");
 
-        dikjstraJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        dikjstraJMenuItem.setMnemonic('D');
-        dikjstraJMenuItem.setText("Dikjstra");
-        dikjstraJMenuItem.setToolTipText("View shortest paths using Dikjstra");
-        dikjstraJMenuItem.addActionListener(new java.awt.event.ActionListener() {
+        dijkstraJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        dijkstraJMenuItem.setMnemonic('D');
+        dijkstraJMenuItem.setText("Dikjstra");
+        dijkstraJMenuItem.setToolTipText("View shortest paths using Dikjstra");
+        dijkstraJMenuItem.setEnabled(false);
+        dijkstraJMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                dikjstraJMenuItemActionPerformed(evt);
+                dijkstraJMenuItemActionPerformed(evt);
             }
         });
-        algorithmsJMenu.add(dikjstraJMenuItem);
+        algorithmsJMenu.add(dijkstraJMenuItem);
 
-        jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem1.setMnemonic('F');
-        jMenuItem1.setText("Floyd-Warshall");
-        jMenuItem1.setToolTipText("View shortest paths using Floyd-Warshall");
-        algorithmsJMenu.add(jMenuItem1);
+        fwJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        fwJMenuItem.setMnemonic('F');
+        fwJMenuItem.setText("Floyd-Warshall");
+        fwJMenuItem.setToolTipText("View shortest paths using Floyd-Warshall");
+        fwJMenuItem.setEnabled(false);
+        fwJMenuItem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fwJMenuItemActionPerformed(evt);
+            }
+        });
+        algorithmsJMenu.add(fwJMenuItem);
 
-        jMenuItem3.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem3.setMnemonic('A');
-        jMenuItem3.setText("A*");
-        jMenuItem3.setToolTipText("View shortest paths using A*");
-        algorithmsJMenu.add(jMenuItem3);
+        aStarJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        aStarJMenuItem.setMnemonic('A');
+        aStarJMenuItem.setText("A*");
+        aStarJMenuItem.setToolTipText("View shortest paths using A*");
+        aStarJMenuItem.setEnabled(false);
+        aStarJMenuItem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                aStarJMenuItemActionPerformed(evt);
+            }
+        });
+        algorithmsJMenu.add(aStarJMenuItem);
 
         personJMenuBar.add(algorithmsJMenu);
 
@@ -508,6 +521,9 @@ public class AllPairsGUI extends javax.swing.JFrame
             dijkstraJButton.setEnabled(true);
             fwJButton.setEnabled(true);
             aStarJButton.setEnabled(true);
+            dijkstraJMenuItem.setEnabled(true);
+            fwJMenuItem.setEnabled(true);
+            aStarJMenuItem.setEnabled(true);
         }
         catch(Exception exp)
         {
@@ -529,13 +545,13 @@ public class AllPairsGUI extends javax.swing.JFrame
         new Display("A* Algorithm", aStarOutputBuffer).setVisible(true);
     }//GEN-LAST:event_aStarJButtonActionPerformed
 
-    private void dikjstraJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dikjstraJMenuItemActionPerformed
+    private void dijkstraJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJMenuItemActionPerformed
         dijkstraJButton.doClick();
         
         if (!dijkstraJButton.isEnabled())
             JOptionPane.showMessageDialog(null, "Please generate the graph first.",
                     "Graph Not Created", JOptionPane.WARNING_MESSAGE);
-    }//GEN-LAST:event_dikjstraJMenuItemActionPerformed
+    }//GEN-LAST:event_dijkstraJMenuItemActionPerformed
 
     private void newJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newJMenuItemActionPerformed
         try
@@ -567,6 +583,22 @@ public class AllPairsGUI extends javax.swing.JFrame
                 "File Input Error", JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_newJMenuItemActionPerformed
+
+    private void fwJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJMenuItemActionPerformed
+        fwJButton.doClick();
+        
+        if (!fwJButton.isEnabled())
+            JOptionPane.showMessageDialog(null, "Please generate the graph first.",
+                    "Graph Not Created", JOptionPane.WARNING_MESSAGE);
+    }//GEN-LAST:event_fwJMenuItemActionPerformed
+
+    private void aStarJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJMenuItemActionPerformed
+        aStarJButton.doClick();
+        
+        if (!aStarJButton.isEnabled())
+            JOptionPane.showMessageDialog(null, "Please generate the graph first.",
+                    "Graph Not Created", JOptionPane.WARNING_MESSAGE);
+    }//GEN-LAST:event_aStarJMenuItemActionPerformed
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -839,20 +871,20 @@ public class AllPairsGUI extends javax.swing.JFrame
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton aStarJButton;
+    private javax.swing.JMenuItem aStarJMenuItem;
     private javax.swing.JMenuItem aboutJMenuItem;
     private javax.swing.JMenu algorithmsJMenu;
     private javax.swing.JPanel controlJPanel;
     private javax.swing.JButton dijkstraJButton;
-    private javax.swing.JMenuItem dikjstraJMenuItem;
+    private javax.swing.JMenuItem dijkstraJMenuItem;
     private javax.swing.JLabel fileJLabel;
     private javax.swing.JMenu fileJMenu;
     private javax.swing.JPopupMenu.Separator fileJSeparator;
     private javax.swing.JComboBox<String> filesJComboBox;
     private javax.swing.JButton fwJButton;
+    private javax.swing.JMenuItem fwJMenuItem;
     private javax.swing.JButton goJButton;
     private javax.swing.JMenu helpMenu;
-    private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JMenuItem newJMenuItem;
     private javax.swing.JMenuBar personJMenuBar;
