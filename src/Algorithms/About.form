@@ -90,7 +90,7 @@
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
           <Image iconType="3" name="/Images/Cities_tiny.png"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Dijkstra&apos;s Shortest Path Algorithm About"/>
+        <Property name="text" type="java.lang.String" value="Shortest Path Algorithms About"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="closeJButton">
@@ -110,12 +110,12 @@
     </Component>
     <Component class="javax.swing.JLabel" name="authorJLabel">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Author:  Niko Culevski"/>
+        <Property name="text" type="java.lang.String" value="Author:  Derek Nguyen"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="versionJLabel">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Version 1.2.3"/>
+        <Property name="text" type="java.lang.String" value="Version 1.0.0"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="copyrightJLabel1">
@@ -127,13 +127,10 @@
     <Component class="javax.swing.JLabel" name="dateJLabel">
       <Properties>
         <Property name="horizontalAlignment" type="int" value="4"/>
-        <Property name="text" type="java.lang.String" value="Date:  11/5/2023"/>
+        <Property name="text" type="java.lang.String" value="Date:  12/2/2025"/>
       </Properties>
     </Component>
     <Container class="javax.swing.JScrollPane" name="infoJScrollPane">
-      <Properties>
-        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
-      </Properties>
       <AuxValues>
         <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
       </AuxValues>
@@ -149,7 +146,7 @@
             </Property>
             <Property name="lineWrap" type="boolean" value="true"/>
             <Property name="rows" type="int" value="5"/>
-            <Property name="text" type="java.lang.String" value="This program that allows the user to read a weighted undirected graph from a text file, determines whether the graph is connected, and display all the shortest paths from a given vertex.&#xa;&#xa;The first line in the file is an integer that indicates the number of vertices (n). The vertices are given names of USA cities. Each subsequent line represents a weighted edge that connects vertex u to v writh weight w, with the format (u1, v1, w1), (u2, v2, w2), and so on. &#xa;&#xa;Once the file is read, the program creates an instance of WeightedGraph and displays the edges. The method getShortestPathTree is invoked on the graph producing a tree on which the shortest paths with corresponding costes are displayed."/>
+            <Property name="text" type="java.lang.String" value="This program allows the user to load a weighted, undirected graph from an external text file and compute all-pairs shortest paths using three different algorithms: Dijkstra&#x2019;s Algorithm, Floyd&#x2013;Warshall, and A* Search.&#xa;&#xa;The first line in the file is an integer that indicates the number of vertices (n). Each subsequent line represents a weighted edge that connects vertex u to v writh weight w, with the format (u1, v1, w1), (u2, v2, w2), and so on. &#xa;&#xa;Once the file is read and the graph is constructed, the program displays the adjacency list of the graph and its corresponding visual diagram. In addition, the program also computes the shortest paths between all vertices using the following algorithms: Dijkstra&#x2019;s, Floyd&#x2013;Warshall&#x2019;s, and A* Search using a simple heuristic.&#xa;&#xa;The GUI provides menu options to open different edge files, display the corresponding graph image, run each algorithm, print or save results, and view a detailed About dialog. The program includes tooltips, validation checks for malformed input, and supports at least five graph files&#x2014;each with its own image representation.&#xa;"/>
             <Property name="wrapStyleWord" type="boolean" value="true"/>
           </Properties>
         </Component>

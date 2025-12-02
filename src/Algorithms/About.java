@@ -64,7 +64,7 @@ public class About extends javax.swing.JDialog
         titleJLabel.setFont(new java.awt.Font("Tempus Sans ITC", 2, 26)); // NOI18N
         titleJLabel.setForeground(new java.awt.Color(0, 102, 102));
         titleJLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/Cities_tiny.png"))); // NOI18N
-        titleJLabel.setText("Dijkstra's Shortest Path Algorithm About");
+        titleJLabel.setText("Shortest Path Algorithms About");
 
         closeJButton.setBackground(new java.awt.Color(204, 255, 204));
         closeJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
@@ -76,24 +76,22 @@ public class About extends javax.swing.JDialog
             }
         });
 
-        authorJLabel.setText("Author:  Niko Culevski");
+        authorJLabel.setText("Author:  Derek Nguyen");
 
-        versionJLabel.setText("Version 1.2.3");
+        versionJLabel.setText("Version 1.0.0");
 
         copyrightJLabel1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         copyrightJLabel1.setText("Copyright: Freeware");
 
         dateJLabel.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        dateJLabel.setText("Date:  11/5/2023");
-
-        infoJScrollPane.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+        dateJLabel.setText("Date:  12/2/2025");
 
         infoJTextArea.setEditable(false);
         infoJTextArea.setColumns(20);
         infoJTextArea.setFont(new java.awt.Font("Monospaced", 0, 16)); // NOI18N
         infoJTextArea.setLineWrap(true);
         infoJTextArea.setRows(5);
-        infoJTextArea.setText("This program that allows the user to read a weighted undirected graph from a text file, determines whether the graph is connected, and display all the shortest paths from a given vertex.\n\nThe first line in the file is an integer that indicates the number of vertices (n). The vertices are given names of USA cities. Each subsequent line represents a weighted edge that connects vertex u to v writh weight w, with the format (u1, v1, w1), (u2, v2, w2), and so on. \n\nOnce the file is read, the program creates an instance of WeightedGraph and displays the edges. The method getShortestPathTree is invoked on the graph producing a tree on which the shortest paths with corresponding costes are displayed.");
+        infoJTextArea.setText("This program allows the user to load a weighted, undirected graph from an external text file and compute all-pairs shortest paths using three different algorithms: Dijkstra’s Algorithm, Floyd–Warshall, and A* Search.\n\nThe first line in the file is an integer that indicates the number of vertices (n). Each subsequent line represents a weighted edge that connects vertex u to v writh weight w, with the format (u1, v1, w1), (u2, v2, w2), and so on. \n\nOnce the file is read and the graph is constructed, the program displays the adjacency list of the graph and its corresponding visual diagram. In addition, the program also computes the shortest paths between all vertices using the following algorithms: Dijkstra’s, Floyd–Warshall’s, and A* Search using a simple heuristic.\n\nThe GUI provides menu options to open different edge files, display the corresponding graph image, run each algorithm, print or save results, and view a detailed About dialog. The program includes tooltips, validation checks for malformed input, and supports at least five graph files—each with its own image representation.\n");
         infoJTextArea.setWrapStyleWord(true);
         infoJScrollPane.setViewportView(infoJTextArea);
 
