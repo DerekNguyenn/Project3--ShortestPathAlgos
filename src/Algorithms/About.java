@@ -1,16 +1,17 @@
 package Algorithms;
+
 /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  *<pre>
  * Class        About.java
  * Description  About form for Address Book Application
  * Project      Address Book Application
- * Platform     jdk 1.8.0_214; NetBeans IDE 11.3; Windows 10
- * Course       CS 144, EdCC
- * Hourse       2 hours and 45 minutes
- * Date         4/5/2021
- * Histoly log  5/7/2020, 3/6/2021
- * @author	<i>Niko Culevski</i>
- * @version 	%1% %4%
+ * Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
+ * Course       CS 143
+ * Hourse       45 minutes
+ * Date         12/2/2025
+ * Histoly log  
+ * @author	<i>Derek Nguyen</i>
+ * @version 	%1% %0%
  * @see     	javax.swing.JDialog
  *</pre>
 *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -21,9 +22,9 @@ public class About extends javax.swing.JDialog
      * Constructor  JDialog to allow to select modal or modeless form
      * Description  Create the form as designed, center it, set the icon, 
      *              closeJButton as default.
-     * Date         4/5/2021
-     * History log  5/7//2020
-     * @author      <i>Niko Culevski</i>
+     * Date         12/2/2025
+     * History log  
+     * @author      <i>Derek Nguyen</i>
      * @param       parent java.awt.Frame
      * @param       modal boolean
      * @see         javax.swing.JDialog
@@ -145,9 +146,9 @@ public class About extends javax.swing.JDialog
      *<pre>
      * Method       closeJButtonActionPerformed
      * Description  Closes the About form only.
-     * Date         4/5/2021
-     * History log  4/4/2016, 1/4/2019, 3/31/2020
-     * @author      <i>Niko Culevski</i>
+     * Date         12/2/2025
+     * History log  
+     * @author      <i>Derek Nguyen</i>
      * @param       evt java.awt.event.ActionEvent
      *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
