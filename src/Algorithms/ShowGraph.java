@@ -1,4 +1,5 @@
 package Algorithms;
+import java.awt.Dimension;
 import java.awt.Image;
 import java.io.File;
 import javax.swing.ImageIcon;
@@ -50,7 +51,7 @@ public class ShowGraph extends javax.swing.JDialog
         initComponents();
         this.setModal(true);
         this.setResizable(false);
-        this.setTitle("Cities" + index + " Graph");
+        this.setTitle("Edges" + index + " Graph");
         displayGraph(index);
     }
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,21 +66,30 @@ public class ShowGraph extends javax.swing.JDialog
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public void displayGraph(int index)
     {
-        String imageName = "src/Images/Cities" + index + ".png";
+        String imageName = "./src/Images/Graph" + index + ".png";
         File imagePicture = new File(imageName);
         if(imagePicture.isFile())
-        {
-            // set the dogJLabel to display the dog               
+        {          
             ImageIcon icon = new ImageIcon(imageName);
-            Image img = icon.getImage();
-            Image newImg = img.getScaledInstance(graphsJLabel.getWidth(), 
-                    graphsJLabel.getHeight(), Image.SCALE_SMOOTH);
-            ImageIcon newIcon = new ImageIcon(newImg);
-            graphsJLabel.setIcon(newIcon);
+            
+            int w = graphsJLabel.getWidth();
+            int h = graphsJLabel.getHeight();
+            
+            // Fall back to preferred size
+            if (w == 0 || h == 0) 
+            {
+                Dimension pref = graphsJLabel.getPreferredSize();
+                w = pref.width;
+                h = pref.height;
+            }
+            
+            Image scaled = icon.getImage().getScaledInstance(w, h, Image.SCALE_SMOOTH);
+            graphsJLabel.setIcon(new ImageIcon(scaled));
         }   
             
-        graphsJLabel.setToolTipText(imageName);  //uncomment to show dog 
-    }        
+        graphsJLabel.setToolTipText(imageName);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -92,25 +102,27 @@ public class ShowGraph extends javax.swing.JDialog
         graphsJLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Cities graph");
+        setTitle("Edges graph");
+        setIconImage(null);
+        setIconImages(null);
         setResizable(false);
 
-        graphsJLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/Cities0.png"))); // NOI18N
+        graphsJLabel.setPreferredSize(new java.awt.Dimension(1299, 704));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(graphsJLabel)
+                .addGap(10, 10, 10)
+                .addComponent(graphsJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addComponent(graphsJLabel)
+                .addComponent(graphsJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
