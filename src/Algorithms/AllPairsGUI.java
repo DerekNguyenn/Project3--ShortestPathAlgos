@@ -63,7 +63,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         //set image
         this.setIconImage(Toolkit.getDefaultToolkit().getImage("src/Images/Cities_tiny.png"));
         //set default button
-        this.getRootPane().setDefaultButton(goJButton);    
+        this.getRootPane().setDefaultButton(displayJButton);    
         list = new ArrayList<>();  
         graph = new WeightedGraph<>(list, numberOfVertices);     
     }
@@ -150,7 +150,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         dijkstraJButton = new javax.swing.JButton();
         fwJButton = new javax.swing.JButton();
         aStarJButton = new javax.swing.JButton();
-        goJButton = new javax.swing.JButton();
+        displayJButton = new javax.swing.JButton();
         personJMenuBar = new javax.swing.JMenuBar();
         fileJMenu = new javax.swing.JMenu();
         newJMenuItem = new javax.swing.JMenuItem();
@@ -244,14 +244,14 @@ public class AllPairsGUI extends javax.swing.JFrame
         });
         jPanel1.add(aStarJButton);
 
-        goJButton.setBackground(new java.awt.Color(255, 255, 204));
-        goJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        goJButton.setMnemonic('g');
-        goJButton.setText("Go");
-        goJButton.setToolTipText("Show results");
-        goJButton.addActionListener(new java.awt.event.ActionListener() {
+        displayJButton.setBackground(new java.awt.Color(255, 255, 204));
+        displayJButton.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        displayJButton.setMnemonic('g');
+        displayJButton.setText("Display");
+        displayJButton.setToolTipText("Show results");
+        displayJButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                goJButtonActionPerformed(evt);
+                displayJButtonActionPerformed(evt);
             }
         });
 
@@ -370,7 +370,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(filesJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(goJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(displayJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(controlJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
@@ -393,7 +393,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(filesJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(fileJLabel)
-                        .addComponent(goJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(displayJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(controlJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(resultsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -490,8 +490,8 @@ public class AllPairsGUI extends javax.swing.JFrame
      * History Log     
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-    private void goJButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_goJButtonActionPerformed
-    {//GEN-HEADEREND:event_goJButtonActionPerformed
+    private void displayJButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_displayJButtonActionPerformed
+    {//GEN-HEADEREND:event_displayJButtonActionPerformed
         try
         {
             resultsJTextArea.setText(""); // clear old results   
@@ -503,21 +503,21 @@ public class AllPairsGUI extends javax.swing.JFrame
             
             // Run Dijkstra's algorithm
             long start = System.nanoTime();
-            runDijkstraAllPairs(graph);
+            dijkstraOutputBuffer = new StringBuffer(graph.displayDijkstraAllPairs());
             long end = System.nanoTime();
             dijkstraTime = (end - start) / 1_000_000.0; // convert to ms
             dijkstraOutputBuffer.append(String.format("Dijkstra Total Time: %.3f ms%n", dijkstraTime));
             
             // Run Floyd-Warshall algorithm
             start = System.nanoTime();
-            runFWAllPairs(graph);
+            floydOutputBuffer = new StringBuffer(graph.displayFWAllPairs());
             end = System.nanoTime();
             fwTime = (end - start) / 1_000_000.0; // convert to ms
             floydOutputBuffer.append(String.format("\nFloyd-Warshall Total Time: %.3f ms%n", fwTime));
             
             // Run A* algorithm
             start = System.nanoTime();
-            runAStarAllPairs(graph);
+            aStarOutputBuffer = new StringBuffer(graph.displayAStarAllPairs());
             end = System.nanoTime();
             aStarTime = (end - start) / 1_000_000.0; // convert to ms
             aStarOutputBuffer.append(String.format("A* Total Time: %.3f ms%n", aStarTime));
@@ -540,7 +540,7 @@ public class AllPairsGUI extends javax.swing.JFrame
             JOptionPane.showMessageDialog(null, exp.getMessage(),
                 "Cannot create graph", JOptionPane.INFORMATION_MESSAGE);
         }
-    }//GEN-LAST:event_goJButtonActionPerformed
+    }//GEN-LAST:event_displayJButtonActionPerformed
 
     private void dijkstraJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButtonActionPerformed
         new Display("Dijkstra's Algorithm", dijkstraOutputBuffer).setVisible(true);
@@ -574,7 +574,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                 File chosenFile = chooser.getSelectedFile();
                 edgesFile = "src/Data/" + chosenFile.getName();
                 filesJComboBox.setSelectedItem(chosenFile.getName());
-                goJButton.doClick();
+                displayJButton.doClick();
             }
             else
             {
@@ -685,131 +685,6 @@ public class AllPairsGUI extends javax.swing.JFrame
         });
     }
     
-    private void runDijkstraAllPairs(WeightedGraph<Integer> graph) 
-    {
-        dijkstraOutputBuffer = new StringBuffer();
-        int n = graph.getSize();
-        
-        dijkstraOutputBuffer.append("========== DIJKSTRA ALL-PAIRS ==========\n\n");
-        
-        for (int src = 0; src < n; src++) 
-        {
-            WeightedGraph<Integer>.ShortestPathTree tree = graph.getShortestPath(src);
-
-            dijkstraOutputBuffer.append("From source ").append(graph.getVertex(src)).append(":\n");
-
-            for (int dst = 0; dst < n; dst++) 
-            {
-                if (src == dst) continue;  // skip self-paths
-
-                List<Integer> path = tree.getPath(dst);
-                double cost = tree.getCost(dst);
-
-                dijkstraOutputBuffer.append("Dijkstra ").append(src).append(" -> ").append(dst).append(": ");
-                dijkstraOutputBuffer.append(path).append("    Cost = ").append(cost).append("\n");
-            }
-            dijkstraOutputBuffer.append("\n");
-        }
-    }
-    
-    private void runFWAllPairs(WeightedGraph<Integer> graph) 
-    {
-        floydOutputBuffer = new StringBuffer();
-        try 
-        {
-            FloydWarshall fw = new FloydWarshall(graph);
-            int n = graph.getSize();
-            
-            floydOutputBuffer.append("========== FLOYD–WARSHALL ALL-PAIRS ==========\n");
-            floydOutputBuffer.append("Distance matrix:\n");
-            
-            // Print distance matrix
-            for (int i = 0; i < n; i++) 
-            {
-                for (int j = 0; j < n; j++) 
-                {                    
-                    if (fw.dist[i][j] == Double.POSITIVE_INFINITY)
-                        floydOutputBuffer.append(String.format("%8s", "∞"));
-                    else 
-                        floydOutputBuffer.append(String.format("%8.0f", fw.dist[i][j]));
-                }
-                floydOutputBuffer.append("\n");
-            }
-            
-            // Print paths
-            floydOutputBuffer.append("\nShortest paths (FW):\n");
-            
-            for (int u = 0; u < n; u++) 
-            {
-                for (int v = 0; v < n; v++) 
-                {
-                    if (u == v) continue; // skip self-paths
-                    
-                    if (fw.next[u][v] == -1) 
-                    {
-                        floydOutputBuffer.append("No path from ").append(u).append(" to ")
-                                .append(v).append("\n");
-                        continue;
-                    }
-                    
-                    floydOutputBuffer.append("FW ").append(u).append(" to ").append(v).append(": ");
-                    
-                    int current = u;
-                    floydOutputBuffer.append(current);
-                    
-                    while (current != v) 
-                    {
-                        current = fw.next[current][v];
-                        floydOutputBuffer.append(" -> ").append(current);
-                    }
-                    
-                    floydOutputBuffer.append("\tCost = ").append((int) fw.dist[u][v]).append("\n");
-                }   
-            }   
-        }
-        catch (Exception ex) 
-        {
-            JOptionPane.showMessageDialog(null, "Error computing Floyd-Warshall.",
-                    "Floyd-Warshall Error", JOptionPane.ERROR_MESSAGE);
-            
-        }
-    }
-    
-    private void runAStarAllPairs(WeightedGraph<Integer> graph) 
-    {
-        aStarOutputBuffer = new StringBuffer();
-        int n = graph.getSize();
-        AStar aStar = new AStar(graph);
-        
-        aStarOutputBuffer.append("========== A* ALL-PAIRS ==========\n");
-        
-        for (int u = 0; u < n; u++) 
-        {
-            for (int v = 0; v < n; v++) 
-            {
-                if (u == v) continue; // Skip self-paths
-                
-                try 
-                {
-                    List<Integer> path = aStar.findPath(u, v);
-                    double cost = 0;
-                    
-                    for (int k = 0; k < path.size() - 1; k++) 
-                    {
-                        cost += graph.getWeight(path.get(k), path.get(k + 1));
-                    }
-
-                    aStarOutputBuffer.append(String.format("A* %d -> %d: %s  Cost = %.1f%n",
-                        u, v, path.toString(), cost));
-                }
-                catch (Exception exp) {
-                    exp.printStackTrace();
-                }
-            }
-            aStarOutputBuffer.append("\n");
-        }
-    }
-    
     private void appendTimesToResults() 
     {
         output.append("Algorithm Runtime Summary:\n");
@@ -829,13 +704,13 @@ public class AllPairsGUI extends javax.swing.JFrame
     private javax.swing.JPanel controlJPanel;
     private javax.swing.JButton dijkstraJButton;
     private javax.swing.JMenuItem dijkstraJMenuItem;
+    private javax.swing.JButton displayJButton;
     private javax.swing.JLabel fileJLabel;
     private javax.swing.JMenu fileJMenu;
     private javax.swing.JPopupMenu.Separator fileJSeparator;
     private javax.swing.JComboBox<String> filesJComboBox;
     private javax.swing.JButton fwJButton;
     private javax.swing.JMenuItem fwJMenuItem;
-    private javax.swing.JButton goJButton;
     private javax.swing.JMenu helpMenu;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JMenuItem newJMenuItem;

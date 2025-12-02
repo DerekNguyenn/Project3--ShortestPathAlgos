@@ -203,7 +203,137 @@ public class WeightedGraph<V> extends AbstractGraph<V>
 
         return new MST(startingVertex, parent, T, totalWeight);
     }
+    
+    public String displayDijkstraAllPairs()
+    {
+        StringBuffer sb = new StringBuffer();
+        int n = getSize();
 
+        sb.append("========== DIJKSTRA ALL-PAIRS ==========\n\n");
+
+        for (int src = 0; src < n; src++) 
+        {
+            ShortestPathTree tree = getShortestPath(src);
+
+            sb.append("From source ").append(getVertex(src)).append(":\n");
+
+            for (int dst = 0; dst < n; dst++) 
+            {
+                if (src == dst) continue;
+
+                List<Integer> path = (List<Integer>) tree.getPath(dst);
+                double cost = tree.getCost(dst);
+
+                sb.append("Dijkstra ").append(src)
+                  .append(" -> ").append(dst).append(": ")
+                  .append(path).append("    Cost = ").append(cost).append("\n");
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+    
+    public String displayFWAllPairs()
+    {
+        StringBuffer sb = new StringBuffer();
+        
+        try {
+            FloydWarshall fw = new FloydWarshall(this);
+            int n = getSize();
+            
+            sb.append("========== FLOYD–WARSHALL ALL-PAIRS ==========\n");
+            sb.append("Distance matrix:\n");
+            
+            for (int i = 0; i < n; i++)
+            {
+                for (int j = 0; j < n; j++)
+                {
+                    if (fw.dist[i][j] == Double.POSITIVE_INFINITY)
+                        sb.append(String.format("%8s", "∞"));
+                    else
+                        sb.append(String.format("%8.0f", fw.dist[i][j]));
+                }
+                sb.append("\n");
+            }
+            
+            sb.append("\nShortest paths (FW):\n");
+            
+            for (int u = 0; u < n; u++)
+            {
+                for (int v = 0; v < n; v++)
+                {
+                    if (u == v) continue;
+                    
+                    if (fw.next[u][v] == -1)
+                    {
+                        sb.append("No path from ").append(u).append(" to ").append(v).append("\n");
+                        continue;
+                    }
+                    
+                    sb.append("FW ").append(u).append(" to ").append(v).append(": ");
+                    
+                    int current = u;
+                    sb.append(current);
+                    
+                    while (current != v)
+                    {
+                        current = fw.next[current][v];
+                        sb.append(" -> ").append(current);
+                    }
+                    
+                    sb.append("\tCost = ").append((int) fw.dist[u][v]).append("\n");
+                }
+            }
+        } catch (Exception ex)
+        {
+            ex.printStackTrace();
+        }
+        return sb.toString();
+    }
+    
+    public String displayAStarAllPairs()
+    {
+        StringBuffer sb = new StringBuffer();
+        int n = getSize();
+        AStar aStar = new AStar(this);
+
+        sb.append("========== A* ALL-PAIRS ==========\n");
+
+        for (int u = 0; u < n; u++)
+        {
+            for (int v = 0; v < n; v++)
+            {
+                try {
+                    if (u == v) continue;
+                    
+                    List<Integer> path = aStar.findPath(u, v);
+                    
+                    if (path == null || path.isEmpty())
+                    {
+                        sb.append("A* ").append(u).append(" -> ").append(v)
+                                .append(": No path\n");
+                        continue;
+                    }
+                    
+                    double cost = 0;
+                    for (int k = 0; k < path.size() - 1; k++)
+                        cost += getWeight(path.get(k), path.get(k + 1));
+                    
+                    sb.append("A* ").append(u).append(" -> ").append(v)
+                            .append(": ").append(path)
+                            .append("  Cost = ").append(String.format("%.1f", cost))
+                            .append("\n");
+                } 
+                catch (Exception ex) 
+                {
+                    ex.printStackTrace();
+                }
+            }
+            sb.append("\n");
+        }
+
+        return sb.toString();
+    }
     /** MST is an inner class in WeightedGraph */
     public class MST extends Tree 
     {

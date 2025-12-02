@@ -157,7 +157,7 @@
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="filesJComboBox" min="-2" pref="244" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="goJButton" min="-2" pref="187" max="-2" attributes="0"/>
+                      <Component id="displayJButton" min="-2" pref="187" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="controlJPanel" min="-2" pref="187" max="-2" attributes="0"/>
                   </Group>
@@ -187,7 +187,7 @@
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="filesJComboBox" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                       <Component id="fileJLabel" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="goJButton" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                      <Component id="displayJButton" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                   </Group>
                   <Component id="controlJPanel" min="-2" pref="38" max="-2" attributes="0"/>
               </Group>
@@ -354,7 +354,7 @@
         </Component>
       </SubComponents>
     </Container>
-    <Component class="javax.swing.JButton" name="goJButton">
+    <Component class="javax.swing.JButton" name="displayJButton">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="cc" green="ff" red="ff" type="rgb"/>
@@ -363,11 +363,11 @@
           <Font name="Tahoma" size="16" style="0"/>
         </Property>
         <Property name="mnemonic" type="int" value="103"/>
-        <Property name="text" type="java.lang.String" value="Go"/>
+        <Property name="text" type="java.lang.String" value="Display"/>
         <Property name="toolTipText" type="java.lang.String" value="Show results"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="goJButtonActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="displayJButtonActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>
