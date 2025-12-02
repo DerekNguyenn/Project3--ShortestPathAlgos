@@ -1,11 +1,12 @@
 package Algorithms;
+
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Scanner;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -14,16 +15,12 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  *<pre>
  * Class        DijkstraGUI.java
- * Description  A class representing the GUI used in the Dijkstra's Shortest 
- *              Path application. This program reads data from text files and 
- *              builds WeightedGraph using vertices as a String ArrayList and 
- *              an ArrayList of WeightedEdges. The WeightedGraph's 
- *              getShortestPath yields a shortest path tree used todisplay the
- *              shortest paths.
+ * Description  A class representing the GUI used in the Shortest Paths application. 
+ *              This program...
  * Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
  * Course       CS 143
- * Hours        2 hours and 45 minutes
- * Date         11/14/2025
+ * Hours        5 hours and 45 minutes
+ * Date         12/2/2025
  * History Log  
  * @author	<i>Derek Nguyen</i>
  * @version 	%1% %0%
@@ -80,21 +77,23 @@ public class AllPairsGUI extends javax.swing.JFrame
      *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void readFromFile(String edgesFile) throws Exception
     {
+        // Reset state
+        numberOfVertices = 0;
         list.clear();
         
         try
         {
             File file = new File(edgesFile);
             Scanner inFile = new Scanner(file);
-
-            //Read the number of vertices--first line in file
-            String line = inFile.nextLine();
+            
+            String line = inFile.nextLine(); // First line = vertice count
             
             if (!Validation.isValidVertexCount(line))
             {
                 JOptionPane.showMessageDialog(null,
                         "Invalid number of vertices.", 
                         "Input Error", JOptionPane.ERROR_MESSAGE);
+                readFileSuccess = false;
                 return;
             }
             
@@ -111,6 +110,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                     JOptionPane.showMessageDialog(null,
                             "Invalid edge format:\n" + line,
                             "Input Error", JOptionPane.ERROR_MESSAGE);
+                    readFileSuccess = false;
                     return;
                 }
                 
@@ -130,6 +130,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                         JOptionPane.showMessageDialog(null, "Input error -- Dijkstra and A* "
                                 + "require non-negative weights.", "Negative Weights Found Error", 
                                 JOptionPane.ERROR_MESSAGE);
+                        readFileSuccess = false;
                         return;
                     }
                     
@@ -143,11 +144,13 @@ public class AllPairsGUI extends javax.swing.JFrame
         }
         catch(FileNotFoundException fnexp)
         {
+            readFileSuccess = false;
             JOptionPane.showMessageDialog(null, "Input error -- File not found.",
                     "File Not Found Error!", JOptionPane.ERROR_MESSAGE);
         }
         catch (Exception exp) 
         {
+            readFileSuccess = false;
             JOptionPane.showMessageDialog(null, "Error reading file: " + exp.getMessage(),
                     "File Read Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -179,6 +182,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         newJMenuItem = new javax.swing.JMenuItem();
         showPictureOfGraphsJMenuItem = new javax.swing.JMenuItem();
         fileJSeparator = new javax.swing.JPopupMenu.Separator();
+        saveMenuItem = new javax.swing.JMenuItem();
         printMenuItem = new javax.swing.JMenuItem();
         quitJMenuItem = new javax.swing.JMenuItem();
         algorithmsJMenu = new javax.swing.JMenu();
@@ -281,7 +285,10 @@ public class AllPairsGUI extends javax.swing.JFrame
         fileJMenu.setMnemonic('F');
         fileJMenu.setText("File");
 
+        newJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        newJMenuItem.setMnemonic('N');
         newJMenuItem.setText("New");
+        newJMenuItem.setToolTipText("Load new Edges.txt file");
         newJMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 newJMenuItemActionPerformed(evt);
@@ -289,9 +296,11 @@ public class AllPairsGUI extends javax.swing.JFrame
         });
         fileJMenu.add(newJMenuItem);
 
-        showPictureOfGraphsJMenuItem.setMnemonic('S');
+        showPictureOfGraphsJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        showPictureOfGraphsJMenuItem.setMnemonic('G');
         showPictureOfGraphsJMenuItem.setText("Show Graph");
-        showPictureOfGraphsJMenuItem.setToolTipText("Show picture of cities");
+        showPictureOfGraphsJMenuItem.setToolTipText("Show picture of graphs");
+        showPictureOfGraphsJMenuItem.setEnabled(false);
         showPictureOfGraphsJMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 showPictureOfGraphsJMenuItemActionPerformed(evt);
@@ -300,9 +309,23 @@ public class AllPairsGUI extends javax.swing.JFrame
         fileJMenu.add(showPictureOfGraphsJMenuItem);
         fileJMenu.add(fileJSeparator);
 
+        saveMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        saveMenuItem.setMnemonic('S');
+        saveMenuItem.setText("Save");
+        saveMenuItem.setToolTipText("Print edges and shortest paths");
+        saveMenuItem.setEnabled(false);
+        saveMenuItem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                saveMenuItemActionPerformed(evt);
+            }
+        });
+        fileJMenu.add(saveMenuItem);
+
+        printMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         printMenuItem.setMnemonic('P');
         printMenuItem.setText("Print Form");
         printMenuItem.setToolTipText("Print Form as GUI");
+        printMenuItem.setEnabled(false);
         printMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 printMenuItemActionPerformed(evt);
@@ -310,9 +333,10 @@ public class AllPairsGUI extends javax.swing.JFrame
         });
         fileJMenu.add(printMenuItem);
 
+        quitJMenuItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         quitJMenuItem.setMnemonic('Q');
         quitJMenuItem.setText("Quit");
-        quitJMenuItem.setToolTipText("");
+        quitJMenuItem.setToolTipText("Exit the application");
         quitJMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 quitJMenuItemActionPerformed(evt);
@@ -525,7 +549,6 @@ public class AllPairsGUI extends javax.swing.JFrame
              
             if (!readFileSuccess) 
             {
-                System.out.println("fail");
                 resultsJTextArea.setText("Cannot read edges."
                         + "\nPlease use a different file.");
             } 
@@ -534,9 +557,9 @@ public class AllPairsGUI extends javax.swing.JFrame
                 createGraph();  //create the graph
             
                 // Run Dijkstra's algorithm
-                long start = System.nanoTime();
+                double start = System.nanoTime();
                 dijkstraOutputBuffer = new StringBuffer(graph.displayDijkstraAllPairs());
-                long end = System.nanoTime();
+                double end = System.nanoTime();
                 dijkstraTime = (end - start) / 1_000_000.0; // convert to ms
                 dijkstraOutputBuffer.append(String.format("Dijkstra Total Time: %.3f ms%n", dijkstraTime));
 
@@ -558,13 +581,16 @@ public class AllPairsGUI extends javax.swing.JFrame
                 resultsJTextArea.setText(output.toString());
                 resultsJTextArea.setCaretPosition(0);
 
-                // Enable algorithm buttons
+                // Enable buttons
                 dijkstraJButton.setEnabled(true);
                 fwJButton.setEnabled(true);
                 aStarJButton.setEnabled(true);
                 dijkstraJMenuItem.setEnabled(true);
                 fwJMenuItem.setEnabled(true);
                 aStarJMenuItem.setEnabled(true);
+                showPictureOfGraphsJMenuItem.setEnabled(true);
+                saveMenuItem.setEnabled(true);
+                printMenuItem.setEnabled(true);
             }
         }
         catch(Exception exp)
@@ -629,6 +655,55 @@ public class AllPairsGUI extends javax.swing.JFrame
     private void aStarJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJMenuItemActionPerformed
         aStarJButton.doClick();
     }//GEN-LAST:event_aStarJMenuItemActionPerformed
+
+    private void saveMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveMenuItemActionPerformed
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Save Results");
+
+        int choice = chooser.showSaveDialog(this);
+        if (choice != JFileChooser.APPROVE_OPTION)
+            return;
+
+        File file = chooser.getSelectedFile();
+        
+        // Default to .txt file if no file extension specified
+        if (!file.getName().contains(".")) 
+        {
+            file = new File(file.getAbsolutePath() + ".txt");
+        }
+
+        // Append all StringBuffer results (algorithm ouputs + runtime comparison)
+        try {
+            FileWriter writer = new FileWriter(file);
+
+            writer.append("==== GRAPH INFORMATION ====\n");
+            writer.append(output.toString()).append("\n\n");
+
+            writer.append("==== DIJKSTRA ALL-PAIRS ====\n");
+            writer.append(dijkstraOutputBuffer.toString()).append("\n\n");
+
+            writer.append("==== FLOYD–WARSHALL ALL-PAIRS ====\n");
+            writer.append(floydOutputBuffer.toString()).append("\n\n");
+
+            writer.append("==== A* ALL-PAIRS ====\n");
+            writer.append(aStarOutputBuffer.toString()).append("\n\n");
+
+            writer.append("===== ALGORITHM RUNTIMES =====\n");
+            writer.append(String.format("Dijkstra: %.3f ms%n", dijkstraTime));
+            writer.append(String.format("Floyd–Warshall: %.3f ms%n", fwTime));
+            writer.append(String.format("A*: %.3f ms%n", aStarTime));
+
+            JOptionPane.showMessageDialog(this, "Results saved successfully.",
+                "Done", JOptionPane.INFORMATION_MESSAGE);
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, 
+                "Error saving file:\n" + ex.getMessage(),
+                "Save Error",
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_saveMenuItemActionPerformed
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -753,6 +828,7 @@ public class AllPairsGUI extends javax.swing.JFrame
     private javax.swing.JMenuItem quitJMenuItem;
     private javax.swing.JTextArea resultsJTextArea;
     private javax.swing.JScrollPane resultsScrollPane;
+    private javax.swing.JMenuItem saveMenuItem;
     private javax.swing.JMenuItem showPictureOfGraphsJMenuItem;
     private javax.swing.JLabel titleJLabel;
     // End of variables declaration//GEN-END:variables
