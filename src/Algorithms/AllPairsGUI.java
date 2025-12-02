@@ -87,12 +87,31 @@ public class AllPairsGUI extends javax.swing.JFrame
 
             //Read the number of vertices--first line in file
             String line = inFile.nextLine();
+            
+            if (!Validation.isValidVertexCount(line))
+            {
+                JOptionPane.showMessageDialog(null,
+                        "Invalid number of vertices.", 
+                        "Input Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
             numberOfVertices = Integer.parseInt(line);
             
             while (inFile.hasNext())
             {
                 line = inFile.nextLine().trim();
                 if (line.isEmpty()) continue;
+                
+                 // Validate the entire line before parsing
+                if (!Validation.isValidEdgeLine(line, numberOfVertices))
+                {
+                    JOptionPane.showMessageDialog(null,
+                            "Invalid edge format:\n" + line,
+                            "Input Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
                 String[] tokens = line.split("[\\|+]"); //Split line at |
 
                 for (int i = 0; i < tokens.length; i++)
@@ -112,7 +131,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                         throw new Exception();
                     }
                     
-                    //note the doubling of edges--see text file
+                    // Undirected graph; add both directions
                     list.add(new WeightedEdge(u, v, w));
                     list.add(new WeightedEdge(v, u, w));
                 }
@@ -130,6 +149,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                     "File Read Error", JOptionPane.ERROR_MESSAGE);
         }
     }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
