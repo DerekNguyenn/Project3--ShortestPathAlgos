@@ -64,8 +64,8 @@ public class AllPairsGUI extends javax.swing.JFrame
         this.setIconImage(Toolkit.getDefaultToolkit().getImage("src/Images/Cities_tiny.png"));
         //set default button
         this.getRootPane().setDefaultButton(goJButton);    
-        list = new ArrayList<WeightedEdge>();  
-        graph = new WeightedGraph<Integer>(list, numberOfVertices);     
+        list = new ArrayList<>();  
+        graph = new WeightedGraph<>(list, numberOfVertices);     
     }
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
@@ -102,6 +102,15 @@ public class AllPairsGUI extends javax.swing.JFrame
                     int u = Integer.parseInt(commaTokens[0].trim());
                     int v = Integer.parseInt(commaTokens[1].trim());
                     double w = Integer.parseInt(commaTokens[2].trim());
+                    
+                    // Check for negative weights
+                    if (w < 0) 
+                    {
+                        JOptionPane.showMessageDialog(null, "Input error -- Dijkstra and A* "
+                                + "require non-negative weights.", "Negative Weights Found Error", 
+                                JOptionPane.ERROR_MESSAGE);
+                        throw new Exception();
+                    }
                     
                     //note the doubling of edges--see text file
                     list.add(new WeightedEdge(u, v, w));
@@ -547,10 +556,6 @@ public class AllPairsGUI extends javax.swing.JFrame
 
     private void dijkstraJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJMenuItemActionPerformed
         dijkstraJButton.doClick();
-        
-        if (!dijkstraJButton.isEnabled())
-            JOptionPane.showMessageDialog(null, "Please generate the graph first.",
-                    "Graph Not Created", JOptionPane.WARNING_MESSAGE);
     }//GEN-LAST:event_dijkstraJMenuItemActionPerformed
 
     private void newJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newJMenuItemActionPerformed
@@ -586,18 +591,10 @@ public class AllPairsGUI extends javax.swing.JFrame
 
     private void fwJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJMenuItemActionPerformed
         fwJButton.doClick();
-        
-        if (!fwJButton.isEnabled())
-            JOptionPane.showMessageDialog(null, "Please generate the graph first.",
-                    "Graph Not Created", JOptionPane.WARNING_MESSAGE);
     }//GEN-LAST:event_fwJMenuItemActionPerformed
 
     private void aStarJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJMenuItemActionPerformed
         aStarJButton.doClick();
-        
-        if (!aStarJButton.isEnabled())
-            JOptionPane.showMessageDialog(null, "Please generate the graph first.",
-                    "Graph Not Created", JOptionPane.WARNING_MESSAGE);
     }//GEN-LAST:event_aStarJMenuItemActionPerformed
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -631,36 +628,6 @@ public class AllPairsGUI extends javax.swing.JFrame
         // Display in GUI
         resultsJTextArea.setText(output.toString());
     }
-    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     *<pre>
-     * Method       displayEdges()
-     * Description  Return a String of all weighted edges.
-     * @author      <i>Derek Nguyen</i>
-     * @param       graph UnweightedGraph
-     * @return      edges String
-     * Date         11/14/2025
-     * History Log      
-    *</pre>
-    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//    private String displayEdges(WeightedGraph graph)
-//    {
-//        StringBuilder output = new StringBuilder();
-//        for (int u = 0; u < graph.neighbors.size() ; u++)       //u = 0,1,2,...11
-//        {
-//            output.append(graph.getVertex(u) + " (" + citiesHashMap.get(u) + "): ");
-//            ArrayList<WeightedEdge> tempEdge = new ArrayList();
-//            tempEdge = (ArrayList) graph.neighbors.get(u);
-//            for(int j = 0; j < tempEdge.size(); j++)
-//            {
-//                WeightedEdge e = tempEdge.get(j);
-//                output.append("(" + citiesHashMap.get(e.u) +
-//                                ", " + citiesHashMap.get(e.v) +
-//                                ", " + e.weight + ")");
-//            }
-//            output.append('\n');
-//        }
-//        return output.toString();
-//    }
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     *<pre>
@@ -716,21 +683,6 @@ public class AllPairsGUI extends javax.swing.JFrame
                 new AllPairsGUI().setVisible(true);
             }
         });
-    }
-    
-    private void clearTimes(String algorithmName) 
-    {
-        String text = resultsJTextArea.getText();
-        
-        String[] lines = text.split("\n");
-        
-        StringBuilder sb = new StringBuilder();
-        for (String line : lines) {
-            if (!line.startsWith(algorithmName)) {
-                sb.append(line).append("\n");
-            }
-        }
-        resultsJTextArea.setText(sb.toString());
     }
     
     private void runDijkstraAllPairs(WeightedGraph<Integer> graph) 
