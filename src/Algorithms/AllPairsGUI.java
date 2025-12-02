@@ -47,6 +47,8 @@ public class AllPairsGUI extends javax.swing.JFrame
     private double fwTime;
     private double aStarTime;
     
+    private boolean readFileSuccess = false;
+    
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
      * Constructor  DijkstraGUI()-default constructor
@@ -76,7 +78,7 @@ public class AllPairsGUI extends javax.swing.JFrame
      * @param       textFile String
      *</pre>
      *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-    private void readFromFile(String edgesFile)
+    private void readFromFile(String edgesFile) throws Exception
     {
         list.clear();
         
@@ -128,7 +130,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                         JOptionPane.showMessageDialog(null, "Input error -- Dijkstra and A* "
                                 + "require non-negative weights.", "Negative Weights Found Error", 
                                 JOptionPane.ERROR_MESSAGE);
-                        throw new Exception();
+                        return;
                     }
                     
                     // Undirected graph; add both directions
@@ -136,6 +138,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                     list.add(new WeightedEdge(v, u, w));
                 }
             }
+            readFileSuccess = true;
             inFile.close();
         }
         catch(FileNotFoundException fnexp)
@@ -519,40 +522,50 @@ public class AllPairsGUI extends javax.swing.JFrame
             int index = filesJComboBox.getSelectedIndex();
             edgesFile = "./src/Data/Edges" + index + ".txt";
             readFromFile(edgesFile);
-            createGraph();  //create the graph
+             
+            if (!readFileSuccess) 
+            {
+                System.out.println("fail");
+                resultsJTextArea.setText("Cannot read edges."
+                        + "\nPlease use a different file.");
+            } 
+            else 
+            {
+                createGraph();  //create the graph
             
-            // Run Dijkstra's algorithm
-            long start = System.nanoTime();
-            dijkstraOutputBuffer = new StringBuffer(graph.displayDijkstraAllPairs());
-            long end = System.nanoTime();
-            dijkstraTime = (end - start) / 1_000_000.0; // convert to ms
-            dijkstraOutputBuffer.append(String.format("Dijkstra Total Time: %.3f ms%n", dijkstraTime));
-            
-            // Run Floyd-Warshall algorithm
-            start = System.nanoTime();
-            floydOutputBuffer = new StringBuffer(graph.displayFWAllPairs());
-            end = System.nanoTime();
-            fwTime = (end - start) / 1_000_000.0; // convert to ms
-            floydOutputBuffer.append(String.format("\nFloyd-Warshall Total Time: %.3f ms%n", fwTime));
-            
-            // Run A* algorithm
-            start = System.nanoTime();
-            aStarOutputBuffer = new StringBuffer(graph.displayAStarAllPairs());
-            end = System.nanoTime();
-            aStarTime = (end - start) / 1_000_000.0; // convert to ms
-            aStarOutputBuffer.append(String.format("A* Total Time: %.3f ms%n", aStarTime));
-            
-            appendTimesToResults();
-            resultsJTextArea.setText(output.toString());
-            resultsJTextArea.setCaretPosition(0);
-            
-            // Enable algorithm buttons
-            dijkstraJButton.setEnabled(true);
-            fwJButton.setEnabled(true);
-            aStarJButton.setEnabled(true);
-            dijkstraJMenuItem.setEnabled(true);
-            fwJMenuItem.setEnabled(true);
-            aStarJMenuItem.setEnabled(true);
+                // Run Dijkstra's algorithm
+                long start = System.nanoTime();
+                dijkstraOutputBuffer = new StringBuffer(graph.displayDijkstraAllPairs());
+                long end = System.nanoTime();
+                dijkstraTime = (end - start) / 1_000_000.0; // convert to ms
+                dijkstraOutputBuffer.append(String.format("Dijkstra Total Time: %.3f ms%n", dijkstraTime));
+
+                // Run Floyd-Warshall algorithm
+                start = System.nanoTime();
+                floydOutputBuffer = new StringBuffer(graph.displayFWAllPairs());
+                end = System.nanoTime();
+                fwTime = (end - start) / 1_000_000.0; // convert to ms
+                floydOutputBuffer.append(String.format("\nFloyd-Warshall Total Time: %.3f ms%n", fwTime));
+
+                // Run A* algorithm
+                start = System.nanoTime();
+                aStarOutputBuffer = new StringBuffer(graph.displayAStarAllPairs());
+                end = System.nanoTime();
+                aStarTime = (end - start) / 1_000_000.0; // convert to ms
+                aStarOutputBuffer.append(String.format("A* Total Time: %.3f ms%n", aStarTime));
+
+                appendTimesToResults();
+                resultsJTextArea.setText(output.toString());
+                resultsJTextArea.setCaretPosition(0);
+
+                // Enable algorithm buttons
+                dijkstraJButton.setEnabled(true);
+                fwJButton.setEnabled(true);
+                aStarJButton.setEnabled(true);
+                dijkstraJMenuItem.setEnabled(true);
+                fwJMenuItem.setEnabled(true);
+                aStarJMenuItem.setEnabled(true);
+            }
         }
         catch(Exception exp)
         {
