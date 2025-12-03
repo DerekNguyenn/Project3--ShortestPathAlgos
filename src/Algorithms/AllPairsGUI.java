@@ -14,9 +14,11 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  *<pre>
- * Class        DijkstraGUI.java
+ * Class        AllPairsGUI.java
  * Description  A class representing the GUI used in the Shortest Paths application. 
- *              This program...
+ *              This program allows users to select weighted edge files, display
+ *              graph information, and run the three shortest path algorithms with
+ *              their results.
  * Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
  * Course       CS 143
  * Hours        5 hours and 45 minutes
@@ -30,25 +32,28 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 public class AllPairsGUI extends javax.swing.JFrame
 {
-    private String edgesFile = "src/Data/Edges0.txt";
-    private List<WeightedEdge> list; 
+    private String edgesFile = "src/Data/Edges0.txt"; // Default path
+    private List<WeightedEdge> list;
     private WeightedGraph<Integer> graph;
     private int numberOfVertices = 0, index = 0;
     
+    // Main output and individual algorithm-specific output buffers
     private StringBuffer output = new StringBuffer();
     private StringBuffer dijkstraOutputBuffer = new StringBuffer();
     private StringBuffer floydOutputBuffer = new StringBuffer();
     private StringBuffer aStarOutputBuffer = new StringBuffer();
     
+    // Runtime measurements (in ms)
     private double dijkstraTime;
     private double fwTime;
     private double aStarTime;
     
+    // Boolean state to track if the file was successfully read and parsed
     private boolean readFileSuccess = false;
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
-     * Constructor  DijkstraGUI()-default constructor
+     * Constructor  AllPairsGUI()-default constructor
      * Description  Create an instance of the GUI form, set icon image, set
      *              default button, and instantiate list and graph.
      * Date         11/14/2025
@@ -66,13 +71,18 @@ public class AllPairsGUI extends javax.swing.JFrame
         list = new ArrayList<>();  
         graph = new WeightedGraph<>(list, numberOfVertices);     
     }
+    
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
      * Method       readFromFile()
-     * Description  Read text files and create ArrayLists of vertices and edges.
-     * Date:        11/14/2025
+     * Description  Reads a weighted edge text file, parses all vertex and edge 
+     *              information, validates the input, and constructs the list 
+     *              of WeightedEdge objects used to build the graph.
+     * Date         11/14/2025
+     * History Log
      * @author      <i>Derek Nguyen</i>
      * @param       textFile String
+     * @throws      Exception if the file is missing or contains erroneous data
      *</pre>
      *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void readFromFile(String edgesFile) throws Exception
@@ -139,6 +149,7 @@ public class AllPairsGUI extends javax.swing.JFrame
                     list.add(new WeightedEdge(v, u, w));
                 }
             }
+            
             readFileSuccess = true;
             inFile.close();
         }
@@ -452,6 +463,7 @@ public class AllPairsGUI extends javax.swing.JFrame
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+    
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
      * Method       printJMenuItemActionPerformed()
@@ -514,10 +526,11 @@ public class AllPairsGUI extends javax.swing.JFrame
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
      * Method       showPictureOfGraphsMenuItemActionPerformed()
-     * Description  Display picture of the two files and the graphs used.
+     * Description  Display the picture of the graph.
      * @author      <i>Derek Nguyen</i>
      * Date         11/14/2025
-     * History Log    
+     * History Log
+     * @param       evt java.awt.event.KeyEvent
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void showPictureOfGraphsJMenuItemActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_showPictureOfGraphsJMenuItemActionPerformed
@@ -528,13 +541,19 @@ public class AllPairsGUI extends javax.swing.JFrame
     
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
-     * Method       goJButtonActionPerformed()
+     * Method       displayJButtonActionPerformed()
      * Description  Event handler to start the application. Calls readFromFile
-     *              to read both cities and edges text files and createGraph to
-     *              create the weighted graph.
+     *              to the edges text files and createGraph to create the weighted 
+     *              graph. All three shortest-path algorithms (Dijkstra, Floyd-Warshall,
+     *              and A*) are ran with their runtimes recorded.
      * @author      <i>Derek Nguyen</i>
      * Date         11/14/2025
      * History Log     
+     * @param   evt java.awt.event.KeyEvent
+     * @throws  Exception if graph creation or file reading fails
+     * @see     #readFromFile(String)
+     * @see     #createGraph()
+     * @see     appendTimesToResults()
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void displayJButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_displayJButtonActionPerformed
@@ -601,22 +620,85 @@ public class AllPairsGUI extends javax.swing.JFrame
         }
     }//GEN-LAST:event_displayJButtonActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       dijkstraJButtonActionPerformed
+     * Description  Handles the Dijkstra button event by displaying the full 
+     *              Dijkstra all-pairs shortest path output in a new dialog.
+     * Date         12/1/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by clicking the Dijkstra button
+     * @see         #displayJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void dijkstraJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJButtonActionPerformed
         new Display("Dijkstra's Algorithm", dijkstraOutputBuffer).setVisible(true);
     }//GEN-LAST:event_dijkstraJButtonActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       fwJButtonActionPerformed
+     * Description  Handles the Floyd-Warshall button event by displaying the full 
+     *              Floyd-Warshall all-pairs shortest path output in a new dialog.
+     * Date         11/25/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by clicking the Dijkstra button
+     * @see         #displayJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void fwJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJButtonActionPerformed
         new Display("Floyd-Warshall Algorithm", floydOutputBuffer).setVisible(true);
     }//GEN-LAST:event_fwJButtonActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       aStarJButtonActionPerformed
+     * Description  Handles the A* button event by displaying the full A* all-pairs
+     *              shortest path output in a new dialog.
+     * Date         12/1/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by clicking the Dijkstra button
+     * @see         #displayJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void aStarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJButtonActionPerformed
         new Display("A* Algorithm", aStarOutputBuffer).setVisible(true);
     }//GEN-LAST:event_aStarJButtonActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       dijkstraJMenuItemActionPerformed
+     * Description  Invokes the Dijkstra button's action.
+     * Date         11/25/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by selecting the Dijkstra menu item
+     * @see         #dijkstraJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void dijkstraJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dijkstraJMenuItemActionPerformed
         dijkstraJButton.doClick();
     }//GEN-LAST:event_dijkstraJMenuItemActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       newJMenuItemActionPerformed
+     * Description  Handles the New File menu item by opening a file chooser 
+     *              restricted to .txt files, updating the currently selected 
+     *              edges file, synchronizing the combo box selection, and 
+     *              reloading the graph and results if a new file is chosen; 
+     *              otherwise displays an error message.
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by selecting the New File menu item
+     * @see         javax.swing.JFileChooser
+     * @see         #displayJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void newJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newJMenuItemActionPerformed
         try
         {
@@ -648,14 +730,52 @@ public class AllPairsGUI extends javax.swing.JFrame
         }
     }//GEN-LAST:event_newJMenuItemActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       fwJMenuItemActionPerformed
+     * Description  Invokes the Floyd-Warshall button's action.
+     * Date         12/1/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by selecting the Floyd-Warshall menu item
+     * @see         #dijkstraJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void fwJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fwJMenuItemActionPerformed
         fwJButton.doClick();
     }//GEN-LAST:event_fwJMenuItemActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       aStarJMenuItemActionPerformed
+     * Description  Invokes the A* button's action.
+     * Date         12/1/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by selecting the A* menu item
+     * @see         #dijkstraJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void aStarJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aStarJMenuItemActionPerformed
         aStarJButton.doClick();
     }//GEN-LAST:event_aStarJMenuItemActionPerformed
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       saveMenuItemActionPerformed
+     * Description  Handles the Save menu item by opening a file chooser,
+     *              determining an appropriate output filename, and writing 
+     *              all accumulated results into a text file; displays success or error 
+     *              messages based on the outcome.
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       evt the ActionEvent triggered by selecting the Save menu item
+     * @throws      IOException if writing to the selected file fails
+     * @see         javax.swing.JFileChooser
+     * @see         java.io.FileWriter
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void saveMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveMenuItemActionPerformed
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle("Save Results");
@@ -708,10 +828,8 @@ public class AllPairsGUI extends javax.swing.JFrame
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
      * Method       createGraph()
-     * Description  Created WeightedGraph and associated tree and decide if
-     *              the graph is connected. If so, invoke the getShortestPath
-     *              method on the graph to generate the shortest paths from 
-     *              the given vertex.
+     * Description  Builds a WeightedGraph and updates the GUI display to show 
+     *              the graph’s adjacency list.
      * @author      <i>Derek Nguyen</i>
      * Date         11/14/2025
      * History Log     
@@ -750,8 +868,8 @@ public class AllPairsGUI extends javax.swing.JFrame
     public static void main(String args[])
     {
         // Show splash screen
-//        Splash mySplash = new Splash(4000);     // duration = 5 seconds
-//        mySplash.showSplash();                  // show splash screen  
+        Splash mySplash = new Splash(4000);     // duration = 5 seconds
+        mySplash.showSplash();                  // show splash screen  
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
@@ -793,6 +911,18 @@ public class AllPairsGUI extends javax.swing.JFrame
         });
     }
     
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       appendTimesToResults
+     * Description  Appends a formatted runtime summary for Dijkstra, 
+     *              Floyd–Warshall, and A* algorithms to the main output 
+     *              buffer.
+     * Date         12/1/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @see         #displayJButtonActionPerformed(java.awt.event.ActionEvent)
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private void appendTimesToResults() 
     {
         output.append("Algorithm Runtime Summary:\n");
