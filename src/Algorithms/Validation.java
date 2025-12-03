@@ -337,6 +337,19 @@ public class Validation
         return mat.matches();
     }
     
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       isValidVertexCount
+     * Description  Validates that the given string represents a positive 
+     *              integer suitable for use as a vertex count by ensuring it 
+     *              is non-null, non-empty, numeric, and greater than zero.
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       line the string to validate as a vertex count
+     * @return      true if the string is a valid positive integer; false otherwise
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public static boolean isValidVertexCount(String line) 
     {
         if (line == null || line.trim().isEmpty())
@@ -353,39 +366,73 @@ public class Validation
         }
     }
     
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       isValidUVW
+     * Description  Validates a comma-separated edge triplet by verifying that 
+     *              it contains exactly three numeric values representing 
+     *              vertices u and v within bounds 0..n-1 and a non-negative 
+     *              weight w.
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       triplet the string expected to contain "u,v,w"
+     * @param       n       the number of vertices for validating u and v bounds
+     * @return      true if the triplet is in valid u,v,w format; false otherwise
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public static boolean isValidUVW(String triplet, int n) 
     {
         if (triplet == null || triplet.trim().isEmpty())
             return false;
 
-        String[] parts = triplet.trim().split(",");
+        String[] parts = triplet.trim().split(","); // Split by comma ,
 
+        // three parts per line: u, v, w
         if (parts.length != 3)
             return false;
 
-        try {
+        try 
+        {
             int u = Integer.parseInt(parts[0].trim());
             int v = Integer.parseInt(parts[1].trim());
             double w = Double.parseDouble(parts[2].trim());
 
             if (u < 0 || u >= n) return false;
             if (v < 0 || v >= n) return false;
-            if (w < 0) return false;   // no negative weights
 
-            return true;
+            return w >= 0; // no negative weights
         }
-        catch (NumberFormatException ex) {
+        catch (NumberFormatException ex) 
+        {
             return false;
         }
     }
     
-    public static boolean isValidEdgeLine(String line, int n) {
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       isValidEdgeLine
+     * Description  Validates an entire edge line by splitting it into 
+     *              individual u,v,w triplets separated by '|' and ensuring each 
+     *              triplet conforms to valid vertex bounds and non-negative weight 
+     *              requirements.
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       line the full line containing one or more "u,v,w" triplets
+     * @param       n    the number of vertices for validating vertex bounds
+     * @return      true if the line is blank or all triplets are valid; false otherwise
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+    public static boolean isValidEdgeLine(String line, int n) 
+    {
         if (line == null || line.trim().isEmpty())
             return true; // blank lines are valid
 
         String[] triplets = line.split("\\|");
 
-        for (String t : triplets) {
+        for (String t : triplets) 
+        {
             if (!isValidUVW(t, n))
                 return false;
         }
