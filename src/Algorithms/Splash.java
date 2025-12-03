@@ -7,13 +7,13 @@ import javax.swing.*;
  * Description  A class representing the Splash screen used by the 
  *              AddressBookGUI.java.
  * Project      Address Book Application
- * Platform     jdk 1.8.0_214; NetBeans IDE 11.3; Windows 10
+ * Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
  * Course       CS 143
- * Date         4/5/2021     
- * History log  6/29/2007, 7/4/2012, 9/30/2018, 4/3/2020, 3/5/2021
+ * Date         12/2/2025    
+ * History log  
  * </pre>
- * @author      <i>Niko Culevski</i>
- * @version 	%1% %5%
+ * @author      <i>Derek Nguyen</i>
+ * @version 	%1% %0%
  * @see     	java.awt.Color
  * @see     	java.awt.Toolkit
  * @see     	javax.swing.BorderFactory
@@ -29,9 +29,9 @@ public class Splash extends JWindow
      * Constructor  Splash()
      * Description  Sets duration to provided parameter.
      * @param       dur int
-     * @author      <i>Niko Culevski</i>
-     * Date         4/5/2021
-     * History Log  7/18/2018, 4/3/2020 
+     * @author      <i>Derek Nguyen</i>
+     * Date         12/2/2025
+     * History Log  
      </pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/  
     public Splash(int dur)
@@ -46,9 +46,9 @@ public class Splash extends JWindow
      * Method       showSplash()
      * Description  A method to show a title screen in the center of the screen
      *              for the amount of time given in the constructor
-     * @author      <i>Niko Culevski</i>
-     * Date         4/5/2021
-     * History Log  7/18/2018, 4/3/2020 
+     * @author      <i>Derek Nguyen</i>
+     * Date         12/2/2025
+     * History Log   
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/  
     public void showSplash()
@@ -66,9 +66,9 @@ public class Splash extends JWindow
 
         // Build the splash screen
         JLabel label = new JLabel(new ImageIcon
-            ("src/Images/Cities0.png"));
+            ("src/Images/Graph0.png"));
         JLabel copyrt = new JLabel
-            ("Copyright Dijkstra Shortest PAth., 2021, Dijkstra", 
+            ("Copyright Shortest Path Algorithms., 2021, Algorithms", 
                         JLabel.CENTER);
         copyrt.setFont(new Font("Sans-Serif", Font.BOLD, 12));
         content.add(label, BorderLayout.CENTER);
@@ -97,9 +97,9 @@ public class Splash extends JWindow
      * Description  Create inner class ProgressThread object, up, and start the
      *              thread
      * @param       amount int
-     * @author      <i>Niko Culevski</i>
-     * Date         4/5/2021
-     * History Log  7/18/2018, 4/3/2020 
+     * @author      <i>Derek Nguyen</i>
+     * Date         12/2/2025
+     * History Log  
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public void incProgress(int amount)
@@ -112,10 +112,10 @@ public class Splash extends JWindow
      *<pre>
      * Class        ProgressThread
      * Description  Nested class that handles the progress bar
-     * @author      <i>Niko Culevski</i>
+     * @author      <i>Derek Nguyen</i>
      * @param       amount int
-     * Date         4/3/2020
-     * History Log  7/18/2018
+     * Date         12/2/2025
+     * History Log  
      *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     class ProgressThread 
@@ -126,9 +126,9 @@ public class Splash extends JWindow
         * Constructor  ProgressThread()
         * Description  Sets amount to provided parameter.
         * @param       dur int
-        * @author      <i>Niko Culevski</i>
-        * Date         4/5/2021
-        * History Log  7/18/2018, 4/3/2020 
+        * @author      <i>Derek Nguyen</i>
+        * Date         12/2/2025
+        * History Log  
         *</pre>
        *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/ 
         public ProgressThread(int amount)
