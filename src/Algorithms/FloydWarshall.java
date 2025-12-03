@@ -7,9 +7,9 @@ import java.util.Arrays;
  * Class       FloydWarshall
  * Description Implements the Floyd–Warshall algorithm for computing 
  *             all-pairs shortest paths in a weighted graph.
- * Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
- * Course       CS 143
- * Hours        3 hours and 45 minutes
+ * Platform    JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
+ * Course      CS 143
+ * Hours       3 hours and 45 minutes
  * Date        11/30/2025
  * History Log 
  * @author     <i>Derek Nguyen</i>
