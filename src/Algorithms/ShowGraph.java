@@ -9,14 +9,14 @@ import javax.swing.ImageIcon;
  Class        ShowGraph.java
  Description  A class with the only purpose to show the content of the text
               files and the coresponding graphs.
- Platform     jdk 1.8.0_241; NetBeans IDE 11.3; PC Windows 10
+ Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
  Course       CS 143
- Hourse       4 hours and 17 minutes
- Date         4/5/2021
+ Hourse       30 minutes
+ Date         12/2/2025
  History Log  
- * @author	<i>Niko Culevski</i>
- * @version 	%1% %2%
- * @see     	javax.swing.JDialog
+ * @author    <i>Derek Nguyen</i>
+ * @version   %1% %0%
+ * @see       javax.swing.JDialog
  *</pre>
  *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 public class ShowGraph extends javax.swing.JDialog
@@ -25,9 +25,9 @@ public class ShowGraph extends javax.swing.JDialog
      *<pre>
      * Constructor  ShowGraphs()-default constructor
      * Description  Create an instance of the GUI form with predefined image.
-     * Date         4/5/2021
-     * History Log  7/18/2018, 5/7/2020
-     * @author      <i>Niko Culevski</i>
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
      * @param       parent Frame
      * @param       modal boolean
     *</pre>
@@ -41,9 +41,9 @@ public class ShowGraph extends javax.swing.JDialog
      *<pre>
      * Constructor  ShowGraphs()-default constructor
      * Description  Create an instance of the GUI form with predefined image.
-     * Date         4/5/2021
-     * History Log  7/18/2018, 5/7/2020
-     * @author      <i>Niko Culevski</i>
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public ShowGraph(int index)
@@ -54,14 +54,15 @@ public class ShowGraph extends javax.swing.JDialog
         this.setTitle("Edges" + index + " Graph");
         displayGraph(index);
     }
+    
     /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      *<pre>
      * Method       displayGraph()
      * Description  Method to resize and show image of the selected cities graph.
      * @param       index int
-     * Date         11/5/2023
-     * History Log  7/18/2018, 5/7/2020, 4/5/2021
-     * @author      <i>Niko Culevski</i>
+     * Date         12/2/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
     *</pre>
     *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public void displayGraph(int index)
