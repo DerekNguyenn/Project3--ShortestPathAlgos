@@ -3,12 +3,38 @@ package Algorithms;
 import java.io.*;
 import java.util.*;
 
-/**
- *
- * @author Derek
- */
+/**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<pre>
+ * Class       AllPairsShortestPaths
+ * Description Console-based testing program for loading a weighted graph 
+ *             from an edges file, displaying its adjacency list, and 
+ *             running all-pairs shortest path algorithms including 
+ *             Floyd–Warshall, Dijkstra, and A*, printing results to 
+ *             the console.
+ * Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
+ * Course       CS 143
+ * Hours        3 hours and 45 minutes
+ * Date         11/30/2025
+ * History Log 
+ * @author     <i>Derek Nguyen</i>
+ * @version 	%1% %0%
+</pre>
+*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 public class AllPairsShortestPaths 
 {
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       main
+     * Description  Entry point for the console application that loads an 
+     *              edges file, constructs a weighted graph, prints its 
+     *              adjacency list, and executes Floyd–Warshall, Dijkstra, 
+     *              and A* all-pairs shortest path outputs.
+     * Date         11/30/2025
+     * History Log  
+     * @param       args command-line arguments (not used)
+     * @throws      Exception if graph loading or algorithm execution fails
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public static void main(String[] args) throws Exception 
     {
         Scanner sc = new Scanner(System.in);
@@ -26,7 +52,7 @@ public class AllPairsShortestPaths
         // Floyd-Warshall All-Pairs
         System.out.println("\n========== FLOYD-WARSHALL ALL-PAIRS ==========");
         FloydWarshall fw = new FloydWarshall(graph);
-        fw.printMatrix();
+        fw.printMatrix(); // Display FW distance matrixx
         
         System.out.println("\nShortest paths (FW):");
         for (int u = 0; u < n; u++) 
@@ -34,9 +60,8 @@ public class AllPairsShortestPaths
             for (int v = 0; v < n; v++) 
             {
                 if (u == v) continue;   // Skip self-paths
-                fw.printPath(u, v);
+                fw.printPath(u, v);     // Print FW path from u to v
             }
-            
         }
         
         // Djikstra All-Pairs
@@ -73,6 +98,7 @@ public class AllPairsShortestPaths
                 
                 try 
                 {
+                    // Find and validate path
                     path = astar.findPath(s, v);
                     
                     if (s != v && path.size() == 1) 
@@ -81,7 +107,7 @@ public class AllPairsShortestPaths
                         continue;
                     }
                     
-                    cost = astar.pathCost(path);
+                    cost = astar.pathCost(path); // Total cost
                 }
                 catch (Exception ex) 
                 {
@@ -98,6 +124,19 @@ public class AllPairsShortestPaths
         }
     }
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       loadEdges
+     * Description  Reads an edges file, extracts all vertex pairs and weights, 
+     *              and builds a bidirectional edge list suitable for graph 
+     *              construction; returns edges in {u, v, w} format.
+     * Date         11/30/2025
+     * History Log  
+     * @param       edgesFile the path to the weighted edges file
+     * @return      a 2D array containing all parsed edges
+     * @throws      Exception if file format is invalid or unreadable
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private static int[][] loadEdges(String edgesFile) throws Exception
     {
         List<int[]> list = new ArrayList<>();
@@ -107,9 +146,11 @@ public class AllPairsShortestPaths
             File file = new File(edgesFile);
             Scanner inFile = new Scanner(file);
             
+            // First line = number of vertices
             String line = inFile.nextLine();
             int numberOfVertices = Integer.parseInt(line);
 
+            // Read remaining lines containing edges
             while (inFile.hasNext()) 
             {
                 line = inFile.nextLine().trim();
@@ -139,9 +180,20 @@ public class AllPairsShortestPaths
             System.out.println("File not found.");
         }
         
+        // List<int[]> to int[][]
         return list.toArray(new int[list.size()][]);
     }
 
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       getVertexCount
+     * Description  Determines the number of vertices in the graph.
+     * Date         11/30/2025
+     * History Log  
+     * @param       edges the 2D edge array in {u, v, w} format
+     * @return      int -- the number of vertices
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private static int getVertexCount(int[][] edges) 
     {
         int max = -1;
@@ -157,6 +209,16 @@ public class AllPairsShortestPaths
         return max + 1;
     }
     
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Method       printAdjList
+     * Description  Prints the adjacency list of the given weighted graph to 
+     *              the console, including vertex indices and edge weights.
+     * Date         11/25/2025
+     * History Log  
+     * @param       graph the WeightedGraph whose adjacency list is displayed
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     private static void printAdjList(WeightedGraph<Integer> graph) 
     {
         System.out.println("Adjaceny List:");
@@ -164,6 +226,8 @@ public class AllPairsShortestPaths
         for (int u = 0; u < graph.getSize(); u++) 
         {
             System.out.print("(" + u + "): ");
+            
+            // Print each outgoing edge for vertex u
             for (AbstractGraph.Edge edge : graph.neighbors.get(u)) 
             {
                 System.out.print("(" + edge.u + ", " + edge.v + ", " +
