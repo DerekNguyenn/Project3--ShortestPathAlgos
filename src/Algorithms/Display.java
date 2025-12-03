@@ -2,8 +2,35 @@ package Algorithms;
 
 import java.awt.Toolkit;
 
+/**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<pre>
+ * Class       Display
+ * Description A modal dialog used to present full shortest-path results 
+ *             for a selected algorithm, setting an appropriate title, 
+ *             loading the city icon, and displaying the formatted output 
+ *             in a scrollable text area.
+ * Date        11/25/2025
+ * History Log 
+ * @author     <i>Derek Nguyen</i>
+ * @see        javax.swing.JDialog
+</pre>
+*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 public class Display extends javax.swing.JDialog
 {
+    /**~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    <pre>
+     * Constructor  Display
+     * Description  Constructs a Display dialog by initializing GUI components, 
+     *              setting the dialog title based on the algorithm invoked, 
+     *              loading the window icon, and populating the text area with 
+     *              the provided shortest-path output.
+     * Date         11/25/2025
+     * History Log  
+     * @author      <i>Derek Nguyen</i>
+     * @param       title the algorithm name to include in the dialog title
+     * @param       out   the formatted shortest-path results to display
+    </pre>
+    *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
     public Display(String title, StringBuffer out)
     {
         //super(parent, modal);
