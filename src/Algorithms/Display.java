@@ -9,6 +9,9 @@ import java.awt.Toolkit;
  *             for a selected algorithm, setting an appropriate title, 
  *             loading the city icon, and displaying the formatted output 
  *             in a scrollable text area.
+ * Platform     JDK 24.0.2; Apache NetBeans IDE 27; Windows 10
+ * Course       CS 143
+ * Hours        3 hours and 45 minutes
  * Date        11/25/2025
  * History Log 
  * @author     <i>Derek Nguyen</i>
